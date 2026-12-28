@@ -2164,6 +2164,17 @@ html:not(.mm) .topnav,html:not(.mm) .content{padding-left:max(32px,calc(50vw - 7
 @media (min-width:1180px) and (max-width:1300px){html:not(.mm) .sidebar .nav-item,html:not(.mm) .nav-more-b{padding:0 8px;font-size:12.5px;}html:not(.mm) .sidebar .user-name{display:none;}}
 body,button,input,select,textarea,.byd-btn,.btn-add,.btn-outline{font-family:'Montserrat',Arial,sans-serif!important;}
 .vac-detail-panel .detail-body{padding:18px 24px 40px;}
+.tp-rec{margin:12px 0 4px;padding:16px 18px;border:1px solid #C6E3D5;border-radius:8px;background:var(--tp-ok-bg);color:var(--tp-ink);font-size:13px;}
+.tp-rec .h{font-size:12.5px;font-weight:600;color:var(--tp-ok);}
+.tp-rec .n{font-size:20px;font-weight:600;letter-spacing:-.3px;line-height:1.3;}
+.tp-rec .n .byd-conf{vertical-align:3px;letter-spacing:0;}
+.tp-rec .s{font-size:12.5px;color:var(--tp-2);font-weight:400;line-height:1.45;}
+.tp-rec .m{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:3px;}
+.tp-rec .m .byd-btn,.tp-rec .ok{flex:none;}
+.tp-rec .ok{font-size:12.5px;font-weight:600;color:var(--tp-ok);}
+.tp-rec .w{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--tp-2);}
+.tp-rec .w .byd-chip{background:#fff;}
+.tp-rec .alt{margin-top:12px;padding-top:10px;border-top:1px solid #C6E3D5;}
 /* Portal de solicitudes */
 #apply-overlay{background:var(--byd-silver);flex-direction:column;}
 .ap-top{background:linear-gradient(#000 0 28px,#252728 28px);height:92px;flex:none;box-sizing:border-box;padding:28px max(20px,calc(50vw - 560px)) 0;display:flex;align-items:center;gap:14px;color:#fff;font-size:13px;font-weight:500;}
@@ -5974,7 +5985,7 @@ function resumeParse(text,fileName){
   const skills=[...RESUME_SKILLS.filter(([,re])=>re.test(t)).map(([k])=>k),...langs];
   const pl=_cvPlace(lines);
   return{name,email,phone:_cvPhone(lines),linkedin,title,company:(last&&last.company)||'',years,skills,langs,education:edu,salary:sal.trim(),
-    address:pl.address,city:pl.city,state:pl.state,zip:pl.zip,location:[pl.city,pl.state].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),jobs:jobs.length,excerpt:t.slice(0,1500)};
+    address:pl.address,city:pl.city,state:pl.state,zip:pl.zip,location:[pl.city,pl.state].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),jobs:jobs.length,jobList:jobs.map(j=>({title:j.title,current:j.current})),excerpt:t.slice(0,1500)};
 }
 function resumeSummary(p){
   return[p.years?`Experiencia: ${p.years} año${p.years===1?'':'s'}`:'',p.title||p.company?`Último empleo: ${[p.title,p.company].filter(Boolean).join(', ')}`:'',p.education?'Estudios: '+p.education:'',p.langs.length?'Idiomas: '+p.langs.join(', '):'',p.linkedin?'LinkedIn: '+p.linkedin:''].filter(Boolean).join('\n');
@@ -12530,7 +12541,8 @@ function cat(){
   if(_cat&&key===_catKey)return _cat;
   const c=JSON.parse(JSON.stringify(BYD_AREAS)),names=extra.areaNames||{};
   c.forEach(a=>{if(names[a.id])a.name=names[a.id];});
-  (extra.areas||[]).forEach(x=>{if(!c.some(a=>a.id===x.id))c.push({id:x.id,name:x.name,icon:tpIcon('layers'),color:'#515253',k:[],subs:[],custom:true});});
+  (extra.areas||[]).forEach(x=>{if(!c.some(a=>a.id===x.id))c.push({id:x.id,name:x.name,icon:tpIcon('layers'),color:'#515253',k:(x.k&&x.k.length?x.k:nameHints(x.name)).slice(),subs:[],custom:true});});
+  const kws=extra.areaKw||{};c.forEach(a=>{(kws[a.id]||[]).forEach(k=>{if(!a.k.includes(NORM(k)))a.k.push(NORM(k));});});
   (extra.subs||[]).forEach(x=>{const a=c.find(a=>a.id===x.area);if(a&&!a.subs.some(s=>s.id===x.id))a.subs.push({id:x.id,name:x.name,profiles:[],custom:true});});
   (extra.profiles||[]).forEach(x=>{const a=c.find(a=>a.id===x.area);const s=a&&a.subs.find(s=>s.id===x.sub);if(s&&!s.profiles.some(p=>p.id===x.id))s.profiles.push({id:x.id,name:x.name,level:x.level||'',k:(x.k||[]).map(NORM),custom:true});});
   // Los filtros, el pipeline y la ficha usan DEPTS: se mantiene igual que el catálogo
@@ -12552,30 +12564,71 @@ function hasKw(t,kw){
   const re=_reCache[kw]||(_reCache[kw]=new RegExp('(^|[^a-z0-9])'+kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)'));
   return re.test(t);
 }
+// Abogada = abogado, asesora = asesor: así una palabra clave sirve para todas las personas
+const GEN=s=>NORM(s).replace(/\b(\w+[dst])ora(s?)\b/g,'$1or$2').replace(/\b(ingenier|abogad|licenciad|encargad|tecnic|mecanic|comprador|coordinador|psicolog|administrativ|juridic|lider|maestr|jef|enfermer|cajer|operari|analist)a\b/g,(m,a)=>/^(jef|analist)$/.test(a)?(a==='jef'?'jefe':m):/r$/.test(a)&&/^(comprador|coordinador)$/.test(a)?a:a+'o');
+// Pistas por departamento: puestos, carreras y tareas que no están en los perfiles clave
+const AREA_HINTS={
+  legal:['derecho','notaria','jefe juridico','area juridica','despacho juridico','abogado','juzgado','expedientes','demandas','estudiante de derecho','litigante','legal counsel','contract review','propiedad intelectual','corporate lawyer'],
+  ventas:['gerente comercial','ejecutivo de ventas','ejecutivo de cuentas','asesor comercial','metas de venta','cuota mensual','vendedores','cartera de clientes','concesionario','seminuevos','piso','sales manager','sales executive','account executive','promotor','promotor de ventas','prospectos','entrega de autos','autos nuevos','exhibicion en plazas','subgerente de sucursal','gerente de sucursal','cierre de venta','asesor de piso','hostess','business development representative','telemarketing','ventas por telefono','representante de ventas','agente de ventas'],
+  marketing:['mercadotecnia','campanas','calendario editorial','media plan','diseno grafico','licenciatura en comunicacion','brand strategy','coordinador de contenido','disenador grafico','illustrator','photoshop','after effects','copywriter','community manager','publicidad','activaciones','stands','fotografo','video','periodismo','relaciones publicas','campaign','brand'],
+  hr:['psicologia','onboarding','altas ante el imss','vacaciones','finiquitos','generalista','talent partner','linkedin recruiter','contrataciones','incidencias','jefe de personal','sindicato','reglamento interior','administracion de personal','prestaciones','recursos humanos','human resources','rotacion de personal','expedientes de personal','relaciones industriales'],
+  solar:['energias renovables','paneles solares','sistemas fotovoltaicos','inversores','techos','parque solar','energia solar','venta de paneles','solar panels','solar project','sistema fotovoltaico','cuadrillas','electricista','estructura solar'],
+  cargadores:['ingenieria electrica','ev charging','charging station','fast chargers','autos electricos','estacion de carga','electricista','wallbox','cargador','tableros electricos','canalizaciones','tierras fisicas','instalaciones electricas','vehiculo electrico','electric vehicle','electrical engineer','ingeniero electricista'],
+  finanzas:['contaduria','auxiliar contable','polizas','cierre mensual','licenciatura en finanzas','financial analyst','financial planning','analisis de credito','buro de credito','cartera vencida','analista financiero','bachelor in finance','ba finance','contralor','estudiante de contaduria','facturas','facturacion','auditorias externas','auditor','accountant','accounts payable','cuentas por pagar','tesorero','actuario','economia','analista de riesgos','contador publico'],
+  compras:['comprador','cotizaciones','ordenes de compra','purchase orders','rfq','cost reduction','procurement specialist','jefe de abastecimiento','sap mm','ahorro anual','buyer','purchasing','negociacion de contratos','comprador senior','cadena de proveedores'],
+  logistica:['negocios internacionales','contenedores','agentes aduanales','clasificacion arancelaria','embarque','surtido','coordinador de trafico','supply chain manager','logistics manager','montacarguista','montacargas','almacenista','racks','embarques','carga y descarga','inventarios ciclicos','customs','import','export','brokers','tariff','manzanillo','operador de camion','chofer repartidor','repartidor','dispatcher','forklift operator','comercio internacional','auxiliar de almacen'],
+  postventa:['mecanica automotriz','mecatronica automotriz','mostrador','venta de refacciones','frenos','suspension','indicadores de satisfaccion','taller','encargado de refacciones','codigos de falla','mecatronica','hojalatero','hojalateria','carroceria','pintura automotriz','laminero','tecnico en mecatronica','mantenimiento de autos','automotive technician','mecanica diesel','alineacion y balanceo','afinacion','quejas','encuestas nps','call center','centro de contacto','electromecanico'],
+};
+// Palabras de arranque para áreas que agregue el equipo, según su nombre
+const NAME_HINTS=[
+  [/tecnolog|sistemas|informatic|software|datos|data|\bti\b|\bit\b|digital/,'desarrollador, programador, software, sistemas computacionales, bases de datos, sql, python, javascript, java, aws, azure, ciberseguridad, redes de computo, soporte ti, soporte tecnico, servidores, active directory, mesa de ayuda, help desk, it support, infraestructura de ti, analista de datos, devops'],
+  [/calidad|quality/,'ingeniero de calidad, inspector de calidad, inspector, inspeccion, calibradores, cmm, liberacion de lotes, control de calidad, auditor de calidad, iso 9001, iatf 16949, seis sigma, six sigma, ppap, amef, causa raiz, metrologia, quality engineer'],
+  [/manufactur|produccion|planta|ensamble/,'produccion, manufactura, linea de ensamble, supervisor de produccion, lean manufacturing, kaizen, 5s, oee, turnos de produccion, manufacturing engineer'],
+  [/operacion/,'gerente de operaciones, operations manager, mejora continua, procesos operativos, kpis operativos, coordinador de operaciones'],
+  [/administra/,'asistente administrativo, auxiliar administrativo, recepcionista, archivo, facturacion, office manager, administracion de oficina'],
+  [/segur|ehs|ambient|sustentab/,'seguridad e higiene, ehs, proteccion civil, brigadas, stps, iso 14001, iso 45001, sustentabilidad, medio ambiente'],
+  [/gobierno|publicos|institucional/,'relaciones gubernamentales, asuntos publicos, politica publica, public affairs, government relations, cabildeo'],
+  [/cliente|customer/,'atencion a clientes, servicio al cliente, call center, contact center, customer success, quejas, nps'],
+  [/proyecto|pmo/,'project manager, gerente de proyectos, pmp, pmo, cronograma de proyecto, gestion de proyectos, scrum master'],
+  [/diseno|creativ/,'disenador, diseno grafico, illustrator, photoshop, figma, ux, ui, direccion de arte'],
+  [/investigacion|desarrollo de producto|\bi\+?d\b|\br&d\b|ingenieria/,'investigacion y desarrollo, ingeniero de producto, prototipos, catia, solidworks, validacion de producto, r&d'],
+  [/mantenimiento/,'mantenimiento industrial, mantenimiento preventivo, mantenimiento correctivo, plc, hidraulica, neumatica'],
+];
+const nameHints=n=>{const m=NAME_HINTS.find(([re])=>re.test(NORM(n)));return m?m[1].split(',').map(x=>x.trim()):[];};
+const WEAK=new Set(['clientes','comercial','servicio','service','marca','contenido','content','medios','costos','bancos','rutas','eventos','talento','people','proveedores','suppliers','transporte','distribucion','capacitacion','training','crm','presupuesto','budget','inventarios','tickets','puerto','patio','precios','incentivos','beneficios','gobierno','comunicacion','sla','pop','string','experiencias','licitaciones','prensa','sat','forecast','power bi','piso','autocad','sales','ventas','cooperativo','taller','almacen']);
+function kwHit(t,kw){const k=GEN(kw).trim();if(!k)return false;return new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/[a-z0-9]$/.test(k)?'(?:s|es)?(?![a-z0-9])':'')).test(t);}
+/* Compara el CV con todos los departamentos. Pesa más el puesto actual, luego los anteriores, y al final el resto.
+   Devuelve hasta 3 departamentos, cada uno con su mejor sub área y perfil. */
 function bydClassify(text,position){
-  const t=' '+NORM(text)+' ',pos=' '+NORM(position)+' ';
-  if(t.trim().length<20&&pos.trim().length<3)return[];
-  const out=[];
-  cat().forEach(A=>{
-    let aScore=0;const aWhy=[];
-    A.k.forEach(k=>{if(hasKw(t,k)){aScore+=1;aWhy.push(k);}if(pos.trim()&&hasKw(pos,k))aScore+=1.5;});
-    aScore=Math.min(aScore,5);
-    A.subs.forEach(S=>S.profiles.forEach(P=>{
-      let sc=0;const why=[];
-      P.k.forEach(k=>{
-        const w=(/\s/.test(k)?3:1.5);
-        if(hasKw(t,k)){sc+=w;why.push(k);}
-        if(pos.trim()&&hasKw(pos,k)){sc+=4;if(!why.includes(k))why.push(k);}
-      });
-      if(pos.trim()&&NORM(P.name).split(/[\s\/()]+/).filter(w=>w.length>5).some(w=>pos.includes(w)))sc+=2;
-      if(sc>0&&why.length)out.push({a:A.id,s:S.id,p:P.id,score:Math.round((sc+aScore)*10)/10,why:why.slice(0,6),areaWhy:aWhy.slice(0,4)});
+  const t=GEN(text);
+  if(t.trim().length<20&&GEN(position).trim().length<3)return[];
+  let p={};if(String(text||'').length>60){try{p=_rp(String(text));}catch(e){}}
+  const pos=GEN(position||p.title||''),past=GEN((p.jobList||[]).slice(0,4).map(j=>j.title||'').join(' · ')),edu=GEN(p.education||'');
+  const C=cat(),kwArea={};
+  const list=C.map(A=>({A,ks:[...new Set([...A.k,...(AREA_HINTS[A.id]||[]),...(A.custom?[A.name]:[])].map(GEN))]}));
+  list.forEach(({A,ks})=>new Set([...ks,...A.subs.flatMap(s=>s.profiles.flatMap(P=>P.k.map(GEN)))]).forEach(k=>{kwArea[k]=(kwArea[k]||0)+1;}));
+  const val=k=>{if(!kwHit(t,k)&&!kwHit(pos,k))return 0;
+    let w=WEAK.has(k)?.7:/\s/.test(k)?3:2;
+    if(kwHit(pos,k))w+=WEAK.has(k)?2:4;else if(kwHit(past,k))w+=WEAK.has(k)?.5:1.5;
+    if(edu&&kwHit(edu,k))w+=1;
+    return w/Math.sqrt(kwArea[k]||1);};
+  const out=list.map(({A,ks})=>{
+    const seen={};ks.forEach(k=>{const v=val(k);if(v)seen[k]=v;});
+    let best=null;
+    A.subs.forEach(Sb=>Sb.profiles.forEach(P=>{
+      let sc=0;const hits=[];P.k.map(GEN).forEach(k=>{const v=val(k);if(v){sc+=v;hits.push(k);seen[k]=Math.max(seen[k]||0,v);}});
+      if(hits.length&&pos.trim()&&GEN(P.name).split(/[\s\/()]+/).filter(w=>w.length>5).some(w=>kwHit(pos,w)))sc+=2;
+      if(hits.length&&(!best||sc>best.sc))best={s:Sb.id,p:P.id,sc};
     }));
-  });
-  out.sort((x,y)=>y.score-x.score);
-  const top=out.filter((o,i)=>i===0||o.score>=4).slice(0,3);
+    // Cada palabra extra suma menos, para que un CV largo no gane solo por volumen
+    const top=Object.entries(seen).sort((a,b)=>b[1]-a[1]);
+    const score=top.reduce((n,[,v],i)=>n+v/(1+i*.18),0);
+    return{a:A.id,s:best&&best.sc>=2?best.s:'',p:best&&best.sc>=2?best.p:'',score:Math.round(score*10)/10,why:top.filter(([,v])=>v>=.6).slice(0,6).map(x=>x[0]),areaWhy:[]};
+  }).filter(o=>o.score>=1.5).sort((x,y)=>y.score-x.score);
+  const top=out.filter((o,i)=>i===0||o.score>=out[0].score*.3).slice(0,3);
   if(top[0]){
-    const secondArea=out.find(o=>o.a!==top[0].a);const gap=top[0].score-(secondArea?secondArea.score:0);
-    top[0].conf=top[0].score>=9&&gap>=3?'alta':top[0].score>=5?'media':'baja';
+    const r2=out[1]?out[1].score/top[0].score:0;
+    top[0].conf=top[0].score>=9&&r2<=.6?'alta':top[0].score>=5&&r2<=.88?'media':'baja';
     top.slice(1).forEach(o=>o.conf=o.score>=9?'media':'baja');
   }
   return top;
@@ -12808,9 +12861,23 @@ function ncFill(a,s,p){
   const Sb=A&&sub(A.id,ss.value);pp.innerHTML=selOpts(Sb?Sb.profiles:[],p,'— Perfil clave —');pp.disabled=!Sb;
 }
 window.bydNcChange=function(level){window._bydNcAuto=false;const d=document.getElementById('nc-dept'),ss=document.getElementById('nc-bsub'),pp=document.getElementById('nc-bprof');
-  if(level==='a')ncFill(d.value,'','');else if(level==='s')ncFill(d.value,ss.value,'');};
-window.bydNcUse=function(i){const o=(window._bydNcSugg||[])[i];if(!o)return;window._bydNcAuto=false;ncFill(o.a,o.s,o.p);window._bydNcPicked=o;
-  const b=document.getElementById('byd-nc-sugg');if(b)b.insertAdjacentHTML('afterbegin','<div class="byd-ok">✓ Puesto en el formulario. Revisa y guarda.</div>');};
+  if(level==='a')ncFill(d.value,'','');else if(level==='s')ncFill(d.value,ss.value,'');if(window._bydNcSugg)ncRec();};
+window.bydNcUse=function(i){const o=(window._bydNcSugg||[])[i];if(!o)return;window._bydNcAuto=false;ncFill(o.a,o.s,o.p);window._bydNcPicked=o;ncRec();};
+/* Tarjeta "Departamento recomendado" del formulario */
+function ncRec(){
+  const box=document.getElementById('byd-nc-sugg');if(!box)return;
+  const L=window._bydNcSugg||[],d=document.getElementById('nc-dept'),now=d?d.value:'',o=L[0];box.style.display='block';
+  const words=w=>w.slice(0,6).map(k=>`<span class="byd-chip">${E(k)}</span>`).join('');
+  if(!o){box.innerHTML='<div class="h">Departamento recomendado</div><div class="n">Sin recomendación</div><div class="s">El CV no menciona puestos, estudios ni herramientas que coincidan con tus áreas. Elige el departamento a mano.</div>';return;}
+  const low=o.conf==='baja',path=[sub(o.a,o.s),prof(o.a,o.s,o.p)].filter(Boolean).map(x=>x.name).join(' › ');
+  const btn=(x,i)=>x.a===now&&!window._bydNcAuto?'<span class="ok">✓ Elegido</span>':`<button type="button" class="byd-btn sm ${i?'ghost':'dark'}" onclick="bydNcUse(${i})">${x.a===now?'Confirmar':i?'Usar este':'Usar '+E(area(x.a).name)}</button>`;
+  box.innerHTML=`<div class="h">${low?'Posible departamento':'Departamento recomendado'}</div>
+  <div class="m"><div><div class="n">${E(area(o.a).name)} ${confPill(o.conf)}</div>${path?`<div class="s">${E(path)}</div>`:''}</div>${btn(o,0)}</div>
+  <div class="w">Encontré en el CV: ${words(o.why)}</div>
+  ${low?'<div class="s">El CV da pocas pistas o encaja en varios departamentos. Revísalo antes de elegir.</div>':''}
+  ${L.length>1?`<div class="alt"><div class="s">También podría quedar en:</div>${L.slice(1).map((x,i)=>`<div class="m"><div><b>${E(area(x.a).name)}</b> <span class="s">${E(x.why.slice(0,3).join(', '))}</span></div>${btn(x,i+1)}</div>`).join('')}</div>`:''}
+  ${now&&now!==o.a&&!L.some(x=>x.a===now)?`<div class="s">En el formulario está elegido ${E((area(now)||{}).name||'')}.</div>`:''}`;
+}
 const _onc=window.openNewCandModal;
 window.openNewCandModal=function(){
   _onc.apply(this,arguments);window._bydNcSugg=null;window._bydNcPicked=null;window._bydNcAuto=false;
@@ -12820,7 +12887,8 @@ window.openNewCandModal=function(){
   row.insertAdjacentHTML('afterend',`<div class="form-row nc58-3"><div class="form-group"><label class="form-label">Sub área</label><select class="form-control" id="nc-bsub" onchange="bydNcChange('s')" disabled></select></div>
    <div class="form-group"><label class="form-label">Perfil clave</label><select class="form-control" id="nc-bprof" onchange="window._bydNcAuto=false" disabled></select></div>
    <div class="form-group"><label class="form-label">Agregado por</label><select class="form-control" id="nc-addedby">${[...new Set([...TEAM,firstName(me())].filter(Boolean))].map(n=>`<option ${n===firstName(me())?'selected':''}>${n}</option>`).join('')}</select></div></div>
-   <div id="byd-nc-sugg" class="byd-nc-sugg" style="display:none"></div>`);
+`);
+  const up=document.querySelector('.nc58-up');if(up)up.insertAdjacentHTML('afterend','<div id="byd-nc-sugg" class="tp-rec" style="display:none" aria-live="polite"></div>');
   const pre=window._bydPre||{};window._bydPre=null;ncFill(pre.a||'',pre.s||'',pre.p||'');
 };
 const _hr=window.handleResume;
@@ -12829,11 +12897,13 @@ window.handleResume=async function(inp){
   const box=document.getElementById('byd-nc-sugg');if(!box)return;
   const pos=(document.getElementById('nc-pos')||{}).value||'';
   const list=bydClassify(_lastText+'\n'+pos,pos);window._bydNcSugg=list;
-  box.style.display='block';
-  box.innerHTML=`<div class="byd-nc-sugg-h">Sugerencia del lector de CV <small>revisa antes de guardar</small></div>`+suggHtml(list,null);
   const d=document.getElementById('nc-dept');
-  if(list[0]&&list[0].conf!=='baja'&&d&&!d.value){ncFill(list[0].a,list[0].s,list[0].p);window._bydNcPicked=list[0];window._bydNcAuto=true;
-    box.insertAdjacentHTML('beforeend','<div class="byd-muted" style="margin-top:4px">Ya puse la sugerencia en el formulario. Si la guardas sin tocarla queda como <b>por confirmar</b>; elige “Usar sugerencia” o cambia el área para confirmarla.</div>');}
+  // Si nadie eligió área (o la puso un CV anterior), se llena con la recomendación y queda por confirmar
+  if(d&&(!d.value||window._bydNcAuto)){
+    if(list[0]&&list[0].conf!=='baja'){ncFill(list[0].a,list[0].s,list[0].p);window._bydNcPicked=list[0];window._bydNcAuto=true;}
+    else if(window._bydNcAuto){ncFill('','','');window._bydNcAuto=false;}
+  }
+  ncRec();
 };
 const _bnc=_buildNewCandObj;
 _buildNewCandObj=function(){const c=_bnc.apply(this,arguments);
@@ -12907,6 +12977,7 @@ window.bydAreaModal=function(id){
   box.classList.remove('nc58-box');
   box.innerHTML=`<div class="modal-head"><span class="modal-title">${A?'Editar área':'Agregar área'}</span><button class="modal-close" onclick="closeModal()">✕</button></div>
   <div class="modal-body"><div class="form-group"><label class="form-label" for="ba-name">Nombre del área o departamento</label><input class="form-control" id="ba-name" maxlength="60" value="${A?E(A.name):''}" placeholder="Ej. Tecnología" onkeydown="if(event.key==='Enter')bydAreaSave('${A?A.id:''}')"></div>
+  <div class="form-group"><label class="form-label" for="ba-kw">${A&&!A.custom?'Más palabras':'Palabras'} que el lector de CV debe buscar (separadas por coma)</label><textarea class="form-control" id="ba-kw" rows="3" placeholder="${A&&!A.custom?'Opcional. Ej. otros puestos, carreras o herramientas de esta área':'Puestos, carreras y herramientas. Si lo dejas vacío, propongo algunas según el nombre'}">${E((A?(A.custom?A.k:(((state.waConfig&&state.waConfig.bydCat)||{}).areaKw||{})[A.id]||[]):[]).join(', '))}</textarea></div>
   <div class="byd-muted">${A?'El cambio lo ve todo el equipo. Sus candidatos y vacantes se quedan en el área.':'Después de guardarla, ábrela para agregar sus sub áreas y perfiles clave.'}${A&&A.custom&&(nc||nv)?' Para quitarla, primero mueve sus '+nc+' candidatos y '+nv+' vacantes a otra área.':''}</div></div>
   <div class="modal-footer">${A&&A.custom&&!nc&&!nv?`<button class="btn-outline" style="margin-right:auto" onclick="bydAreaRemove('${A.id}')">Quitar área</button>`:''}<button class="btn-outline" onclick="closeModal()">Cancelar</button><button class="btn-add" onclick="bydAreaSave('${A?A.id:''}')">Guardar</button></div>`;
   document.getElementById('modal-overlay').style.display='flex';
@@ -12915,14 +12986,15 @@ window.bydAreaModal=function(id){
 window.bydAreaSave=function(id){
   const n=document.getElementById('ba-name').value.replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim();
   if(!n){beShowToast('Escribe el nombre del área','warning');return;}
+  const kw=[...new Set(document.getElementById('ba-kw').value.split(/[,\n]/).map(x=>x.replace(/[<>"`]/g,'').trim()).filter(x=>x.length>1))].slice(0,60);
   if(cat().some(a=>a.id!==id&&NORM(a.name)===NORM(n))){beShowToast('Ya existe un área con ese nombre','warning');return;}
   closeModal();
   saveCat(c=>{
     c.areas=c.areas||[];c.areaNames=c.areaNames||{};
     const own=c.areas.find(a=>a.id===id);
-    if(own)own.name=n;else if(id)c.areaNames[id]=n;else c.areas.push({id:'x_'+slug(n)+'_'+uid(),name:n});
+    if(own){own.name=n;own.k=kw;}else if(id){c.areaNames[id]=n;c.areaKw={...(c.areaKw||{}),[id]:kw};}else c.areas.push({id:'x_'+slug(n)+'_'+uid(),name:n,k:kw.length?kw:nameHints(n)});
   });
-  beShowToast(id?'Nombre del área actualizado':'Área agregada','success');
+  beShowToast(id?'Área actualizada':'Área agregada','success');
 };
 window.bydAreaRemove=function(id){
   if(areaUse(id).some(Boolean)){beShowToast('Esta área ya tiene candidatos o vacantes','warning');bydAreaModal(id);return;}
