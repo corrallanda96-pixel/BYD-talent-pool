@@ -2030,6 +2030,12 @@ body,.main,.content{background:var(--tp-bg);}
 .byd-dp,.byd-sugg{border-left-width:1px;border-left-color:#E5E7EB;border-radius:8px;}
 .byd-sugg:first-child{background:var(--tp-ok-bg);border-color:#C6E3D5;}
 .byd-crow-note{border-left:0;border-radius:4px;background:var(--tp-bg);}
+.byd-area-ed{margin-left:auto;flex:none;width:32px;height:32px;border:0;border-radius:4px;background:none;color:var(--tp-3);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.byd-area-ed:hover{background:var(--tp-bg);color:var(--tp-ink);}
+.byd-area-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;border:1.5px dashed #A9B0B8;border-radius:8px;background:none;color:var(--tp-2);font-size:14px;font-weight:600;cursor:pointer;}
+.byd-area-add span{font-size:24px;font-weight:400;line-height:1;}
+.byd-area-add:hover{border-color:var(--tp-ink);color:var(--tp-ink);background:#fff;}
+.byd-area-ed:focus-visible,.byd-area-add:focus-visible{outline:2px solid var(--tp-ink);outline-offset:2px;}
 /* Ventanas y ficha */
 .modal-overlay{background:rgba(23,24,26,.48);}
 .modal-box,#modal-box{border-radius:8px;}
@@ -2359,7 +2365,7 @@ body,button,input,select,textarea,.byd-btn,.btn-add,.btn-outline{font-family:'Mo
 
 <script>
 /* Iconos de línea: Lucide (licencia ISC, lucide.dev) */
-const TP_ICONS={"upload": "<path d=\"M12 3v12\"/> <path d=\"m17 8-5-5-5 5\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "file-search": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <circle cx=\"11.5\" cy=\"14.5\" r=\"2.5\"/> <path d=\"M13.3 16.3 15 18\"/>", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M9 3v18\"/> <path d=\"M15 3v18\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/> <path d=\"M20 21a8 8 0 0 0-16 0\"/>", "calendar": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/>", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"m9 14 2 2 4-4\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/> <circle cx=\"10\" cy=\"8\" r=\"5\"/> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/> <path d=\"M21 12H9\"/> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "scale": "<path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/> <path d=\"M8 6v8\"/>", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/> <path d=\"m21 3 1 11h-2\"/> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/> <path d=\"M3 4h8\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "shopping-cart": "<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/> <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/> <circle cx=\"18\" cy=\"20\" r=\"2\"/> <circle cx=\"8\" cy=\"20\" r=\"2\"/>", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M15 18H9\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>"};
+const TP_ICONS={"pencil":"<path d=\"M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6L7 20.7a2 2 0 0 0 .8-.5z\"/> <path d=\"m15 5 4 4\"/>","upload": "<path d=\"M12 3v12\"/> <path d=\"m17 8-5-5-5 5\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "file-search": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <circle cx=\"11.5\" cy=\"14.5\" r=\"2.5\"/> <path d=\"M13.3 16.3 15 18\"/>", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M9 3v18\"/> <path d=\"M15 3v18\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/> <path d=\"M20 21a8 8 0 0 0-16 0\"/>", "calendar": "<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/>", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"m9 14 2 2 4-4\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/> <circle cx=\"10\" cy=\"8\" r=\"5\"/> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/> <path d=\"M21 12H9\"/> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "scale": "<path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/> <path d=\"M8 6v8\"/>", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/> <path d=\"m21 3 1 11h-2\"/> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/> <path d=\"M3 4h8\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "shopping-cart": "<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/> <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/> <circle cx=\"18\" cy=\"20\" r=\"2\"/> <circle cx=\"8\" cy=\"20\" r=\"2\"/>", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M15 18H9\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>"};
 function tpIcon(n){return'<svg class="tp-i" viewBox="0 0 24 24" aria-hidden="true">'+(TP_ICONS[n]||'')+'</svg>';}
 /* BYD México · catálogo de áreas, sub áreas y perfiles clave del talent pool.
    k = palabras que el lector de CV busca (sin acentos, en minúsculas; español e inglés).
@@ -10422,7 +10428,7 @@ function _saveStatus(kind,err){
   if(!el){el=document.createElement('div');el.id='save-state';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
   clearTimeout(el._t);el.title=_saveSt.err;
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Mexico_City'});
-  if(kind==='saving'){el.className='ss-saving';el.textContent='Saving to cloud…';}
+  if(kind==='saving'){el.className='ss-saving';el.textContent='Guardando en la nube…';}
   else if(kind==='saved'){el.className='ss-saved';el.textContent='✓ Guardado en la nube · '+t+'';el._t=setTimeout(()=>el.classList.add('ss-fade'),4000);}
   else if(kind==='failed'){el.className='ss-failed';el.innerHTML='⚠ Not saved to cloud yet. Your change is kept on this computer. <button type="button" onclick="_saveRetry()">Retry</button>';}
 }
@@ -12522,9 +12528,13 @@ function cat(){
   const extra=(state.waConfig&&state.waConfig.bydCat)||{};
   const key=JSON.stringify(extra);
   if(_cat&&key===_catKey)return _cat;
-  const c=JSON.parse(JSON.stringify(BYD_AREAS));
+  const c=JSON.parse(JSON.stringify(BYD_AREAS)),names=extra.areaNames||{};
+  c.forEach(a=>{if(names[a.id])a.name=names[a.id];});
+  (extra.areas||[]).forEach(x=>{if(!c.some(a=>a.id===x.id))c.push({id:x.id,name:x.name,icon:tpIcon('layers'),color:'#515253',k:[],subs:[],custom:true});});
   (extra.subs||[]).forEach(x=>{const a=c.find(a=>a.id===x.area);if(a&&!a.subs.some(s=>s.id===x.id))a.subs.push({id:x.id,name:x.name,profiles:[],custom:true});});
   (extra.profiles||[]).forEach(x=>{const a=c.find(a=>a.id===x.area);const s=a&&a.subs.find(s=>s.id===x.sub);if(s&&!s.profiles.some(p=>p.id===x.id))s.profiles.push({id:x.id,name:x.name,level:x.level||'',k:(x.k||[]).map(NORM),custom:true});});
+  // Los filtros, el pipeline y la ficha usan DEPTS: se mantiene igual que el catálogo
+  DEPTS.splice(0,DEPTS.length,...c.map(a=>({id:a.id,label:a.name,short:a.name.length<=16?a.name:a.name.split(/[ (]/)[0],cls:DEPT_CLS[a.id]||'d-general',vacancies:[]})));
   _cat=c;_catKey=key;return c;
 }
 const area=id=>cat().find(a=>a.id===id);
@@ -12626,7 +12636,7 @@ function renderHome(){
   const hello=me()?`Hola, ${E(firstName(me()))}`:'Hola';
   return`<div class="byd-wrap">
   <div class="tp-hero"><div><h1>${hello}</h1><p>Aquí está el talent pool de BYD México. Lo que agrega cada persona del equipo lo ven todas.</p>
-    <div class="tp-hero-b"><button class="byd-btn dark" onclick="bydNewCand()">+ Candidato sin CV</button><button class="byd-btn" onclick="bydVacModal()">+ Vacante</button></div></div>
+    <div class="tp-hero-b"><button class="byd-btn dark" onclick="bydNewCand()">+ Agregar candidato</button><button class="byd-btn" onclick="bydVacModal()">+ Vacante</button></div></div>
     <label class="tp-drop" id="tp-drop"><span class="t">Agregar con CV</span><span class="z"><span class="ic">${tpIcon('upload')}</span><span><b>Arrastra un CV o haz clic para subirlo</b><small>Lee los datos, llena la ficha y sugiere el área. PDF, Word (DOCX) o foto.</small></span></span><input type="file" accept="${RESUME_ACCEPT}" aria-label="Subir un CV" onchange="tpQuickCv(this.files[0]);this.value='';"></label></div>
   <div class="byd-kpis">
     <div class="byd-kpi" onclick="bydGo('areas')"><div class="n">${act.length}</div><div class="l">Candidatos activos en el pool</div></div>
@@ -12649,11 +12659,11 @@ function areaStats(aid){const cs=poolFilter(state.candidates.filter(c=>c.departm
 function areaGrid(compact){
   return`<div class="byd-areas">${cat().map(A=>{const st=areaStats(A.id);
     return`<div class="byd-area" style="--ac:${A.color}" onclick="bydGo('area','${A.id}')">
-      <div class="byd-area-top"><span class="byd-area-ic">${A.icon}</span><span class="byd-area-n">${E(A.name)}</span></div>
+      <div class="byd-area-top"><span class="byd-area-ic">${A.icon}</span><span class="byd-area-n">${E(A.name)}</span><button class="byd-area-ed" type="button" title="Editar área" aria-label="Editar ${E(A.name)}" onclick="event.stopPropagation();bydAreaModal('${A.id}')">${tpIcon('pencil')}</button></div>
       <div class="byd-area-nums"><span><b>${st.n}</b> candidatos</span><span><b>${st.v}</b> vacantes</span></div>
       ${compact?'':`<div class="byd-area-subs">${A.subs.map(S=>{const n=st.cs.filter(c=>c.bydSub===S.id).length;return`<span class="byd-chip">${E(S.name)}${n?` <b>${n}</b>`:''}</span>`;}).join('')}</div>`}
       <div class="byd-area-btns"><button class="byd-btn sm ghost" onclick="event.stopPropagation();bydVacModal(null,'${A.id}')">+ Vacante</button><button class="byd-btn sm ghost" onclick="event.stopPropagation();bydNewCand('${A.id}')">+ Candidato</button></div>
-    </div>`;}).join('')}</div>`;
+    </div>`;}).join('')}<button class="byd-area-add" type="button" onclick="bydAreaModal()"><span>+</span>Agregar área</button></div>`;
 }
 function stagePill(c){const st=getStage(c.stage||'new');return`<span class="stage-badge ${st.cls}">${E(st.label)}</span>`;}
 function candRow(c,showPath){
@@ -12675,7 +12685,7 @@ function renderAreaView(){const st=S();const A=area(st.area);if(!A){st.view='are
   const unsorted=all.filter(c=>!c.bydSub||!sub(A.id,c.bydSub));
   return`<div class="byd-crumbs"><a onclick="bydGo('areas')">Talent pool</a> › <b>${A.icon} ${E(A.name)}</b></div>
   <div class="byd-area-head" style="--ac:${A.color}"><div><div class="byd-area-head-t">${A.icon} ${E(A.name)}</div><div class="byd-muted">${all.length} candidatos · ${openVacs().filter(v=>v.department===A.id).length} vacantes abiertas · ${A.subs.length} sub áreas</div></div>
-    <div><button class="byd-btn ghost" onclick="bydAddSub('${A.id}')">+ Sub área</button> <button class="byd-btn" onclick="bydNewCand('${A.id}')">+ Candidato</button> <button class="byd-btn dark" onclick="bydVacModal(null,'${A.id}')">+ Vacante</button></div></div>
+    <div><button class="byd-btn ghost" onclick="bydAreaModal('${A.id}')">Editar área</button> <button class="byd-btn ghost" onclick="bydAddSub('${A.id}')">+ Sub área</button> <button class="byd-btn" onclick="bydNewCand('${A.id}')">+ Candidato</button> <button class="byd-btn dark" onclick="bydVacModal(null,'${A.id}')">+ Vacante</button></div></div>
   ${A.subs.map(Sb=>{const cs=all.filter(c=>c.bydSub===Sb.id);const vs=openVacs().filter(v=>v.department===A.id&&v.bydSub===Sb.id);
     return`<div class="byd-sub"><div class="byd-sub-h"><div><b>${E(Sb.name)}</b> <span class="byd-muted">${cs.length} candidatos · ${vs.length} vacantes</span></div><div><button class="byd-btn sm ghost" onclick="bydAddProf('${A.id}','${Sb.id}')">+ Perfil clave</button> <button class="byd-btn sm ghost" onclick="bydVacModal(null,'${A.id}','${Sb.id}')">+ Vacante</button></div></div>
     <table class="byd-tbl"><thead><tr><th>Perfil clave</th><th>Nivel</th><th>Candidatos</th><th>Vacantes abiertas</th><th></th></tr></thead><tbody>
@@ -12890,6 +12900,36 @@ window.bydVacSave=function(id){
 /* ── Agregar sub área / perfil clave (se guarda en la base para las tres) ── */
 function slug(s){return NORM(s).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,30)||uid();}
 function saveCat(fn){const c=JSON.parse(JSON.stringify((state.waConfig&&state.waConfig.bydCat)||{}));c.subs=c.subs||[];c.profiles=c.profiles||[];fn(c);state.waConfig={...state.waConfig,bydCat:c};save();renderContent();}
+/* Áreas: cambiar el nombre de cualquiera y agregar nuevas. El id no cambia, así nadie pierde su área. */
+const areaUse=id=>[state.candidates.filter(c=>c.department===id).length,state.vacancies.filter(v=>v.department===id).length];
+window.bydAreaModal=function(id){
+  const A=id?area(id):null,[nc,nv]=id?areaUse(id):[0,0],box=document.getElementById('modal-box');
+  box.classList.remove('nc58-box');
+  box.innerHTML=`<div class="modal-head"><span class="modal-title">${A?'Editar área':'Agregar área'}</span><button class="modal-close" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div class="form-group"><label class="form-label" for="ba-name">Nombre del área o departamento</label><input class="form-control" id="ba-name" maxlength="60" value="${A?E(A.name):''}" placeholder="Ej. Tecnología" onkeydown="if(event.key==='Enter')bydAreaSave('${A?A.id:''}')"></div>
+  <div class="byd-muted">${A?'El cambio lo ve todo el equipo. Sus candidatos y vacantes se quedan en el área.':'Después de guardarla, ábrela para agregar sus sub áreas y perfiles clave.'}${A&&A.custom&&(nc||nv)?' Para quitarla, primero mueve sus '+nc+' candidatos y '+nv+' vacantes a otra área.':''}</div></div>
+  <div class="modal-footer">${A&&A.custom&&!nc&&!nv?`<button class="btn-outline" style="margin-right:auto" onclick="bydAreaRemove('${A.id}')">Quitar área</button>`:''}<button class="btn-outline" onclick="closeModal()">Cancelar</button><button class="btn-add" onclick="bydAreaSave('${A?A.id:''}')">Guardar</button></div>`;
+  document.getElementById('modal-overlay').style.display='flex';
+  const i=document.getElementById('ba-name');i.focus();i.select();
+};
+window.bydAreaSave=function(id){
+  const n=document.getElementById('ba-name').value.replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim();
+  if(!n){beShowToast('Escribe el nombre del área','warning');return;}
+  if(cat().some(a=>a.id!==id&&NORM(a.name)===NORM(n))){beShowToast('Ya existe un área con ese nombre','warning');return;}
+  closeModal();
+  saveCat(c=>{
+    c.areas=c.areas||[];c.areaNames=c.areaNames||{};
+    const own=c.areas.find(a=>a.id===id);
+    if(own)own.name=n;else if(id)c.areaNames[id]=n;else c.areas.push({id:'x_'+slug(n)+'_'+uid(),name:n});
+  });
+  beShowToast(id?'Nombre del área actualizado':'Área agregada','success');
+};
+window.bydAreaRemove=function(id){
+  if(areaUse(id).some(Boolean)){beShowToast('Esta área ya tiene candidatos o vacantes','warning');bydAreaModal(id);return;}
+  closeModal();if(S().area===id){S().view='areas';S().area='';}
+  saveCat(c=>{c.areas=(c.areas||[]).filter(a=>a.id!==id);c.subs=c.subs.filter(x=>x.area!==id);c.profiles=c.profiles.filter(x=>x.area!==id);});
+  beShowToast('Área quitada','success');
+};
 window.bydAddSub=function(a){const n=prompt('Nombre de la nueva sub área:');if(!n||!n.trim())return;saveCat(c=>c.subs.push({area:a,id:'x_'+slug(n),name:n.trim()}));};
 window.bydAddProf=function(a,s){const n=prompt('Nombre del perfil clave (ej. "Ingeniero de baterías"):');if(!n||!n.trim())return;
   const k=prompt('Palabras que el lector de CV debe buscar, separadas por coma (ej. "baterias, bms, celdas de litio"):','')||'';
@@ -12899,7 +12939,7 @@ window.bydAddProf=function(a,s){const n=prompt('Nombre del perfil clave (ej. "In
 function clsBadge(){try{const b=document.getElementById('cls-badge');if(!b)return;const n=state.candidates.filter(c=>c.bydStatus!=='confirmed'&&isActive(c)).length;b.textContent=n;b.style.display=n?'inline-block':'none';}catch(e){}}
 const _rc=renderContent;
 renderContent=function(){
-  clsBadge();
+  cat();clsBadge();
   const ar=document.getElementById('content-area');
   if(state.section==='dashboard'){ar.innerHTML=renderHome();return;}
   if(state.section==='talentpool'){ar.innerHTML=renderTalentPool();if(state.candDetailOpen&&state.selectedCandId&&!state.candidateEditMode)renderCandDetail();return;}
