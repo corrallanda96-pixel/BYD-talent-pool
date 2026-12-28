@@ -339,15 +339,15 @@ h1,h2,h3,h4,h5{font-family:'Montserrat',sans-serif;}
 .rem-tabs button{border:0;background:#fff;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer;color:var(--text-secondary);}
 .rem-tabs button.on{background:#1A1A1A;color:#fff;}
 .rem-stats{display:flex;gap:26px;padding:12px 20px;border-bottom:1px solid var(--mid-gray);flex-wrap:wrap;}
-.rem-stats b{display:block;font-family:Inter,sans-serif;font-size:20px;color:var(--dark-blue);}
+.rem-stats b{display:block;font-family:Montserrat,sans-serif;font-size:20px;color:var(--dark-blue);}
 .rem-stats span{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;}
 .rem-row{display:flex;gap:16px;padding:16px 20px;border-bottom:1px solid var(--mid-gray);align-items:flex-start;}
 .rem-row.past{opacity:.6;}
 .rem-row.next{background:#F4F8F2;box-shadow:inset 3px 0 0 #1A1A1A;}
 .rem-time{min-width:78px;text-align:center;}
-.rem-time-big{font-family:Inter,sans-serif;font-weight:800;font-size:17px;color:var(--dark-blue);white-space:nowrap;}
+.rem-time-big{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;color:var(--dark-blue);white-space:nowrap;}
 .rem-time-sub{font-size:9.5px;font-weight:700;color:#1A1A1A;letter-spacing:.5px;}
-.rem-name{font-family:Inter,sans-serif;font-weight:700;font-size:14px;color:var(--dark-blue);margin-bottom:3px;}
+.rem-name{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;color:var(--dark-blue);margin-bottom:3px;}
 .rem-chip{font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;text-transform:uppercase;}
 .rem-meta{font-size:11.5px;color:var(--text-secondary);margin-bottom:2px;}
 .rem-msg{font-size:11.5px;color:#374151;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;margin:8px 0 6px;line-height:1.5;}
@@ -442,7 +442,7 @@ h1,h2,h3,h4,h5{font-family:'Montserrat',sans-serif;}
 .s-onb{background:#EFF6FF;color:#1E3A8A;} .s-onb .stage-cnt{background:#1E3A8A;color:#fff;}
 .s-onb_done{background:#111111;color:#fff;} .s-onb_done .stage-cnt{background:#fff;color:#111111;}
 .pl-groups{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;}
-.pl-group{font-family:Inter,sans-serif;font-weight:700;font-size:11px;letter-spacing:.4px;padding:8px 16px;border-radius:6px;border:1.5px solid #CBD5E1;background:#fff;color:#334155;cursor:pointer;}
+.pl-group{font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;letter-spacing:.4px;padding:8px 16px;border-radius:6px;border:1.5px solid #CBD5E1;background:#fff;color:#334155;cursor:pointer;}
 .pl-group.active{background:#111111;border-color:#111111;color:#fff;}
 .pl-group span{margin-left:6px;font-size:10px;padding:1px 7px;border-radius:8px;background:rgba(0,0,0,.08);}
 .s-ty_letter{background:#EDE9FE;color:#5B21B6;} .s-ty_letter .stage-cnt{background:#5B21B6;color:#fff;}
@@ -1922,7 +1922,7 @@ html.mm .byd-tbl th:nth-child(2),html.mm .byd-tbl td:nth-child(2){display:none;}
 html.mm .byd-acts .byd-btn{display:block;margin:2px 0;}
 html.mm .byd-cls-body{padding-left:0;}
 /* Botones que BYD no usa */
-.avi-pk,#dp-avi55,[onclick^="fbAdd"],[onclick^="aviAdd"],[onclick*="openJobFair"],[onclick*="jfInvite"]{display:none!important;}
+.avi-add,.avi-pk,#dp-avi55,[onclick^="fbAdd"],[onclick^="aviAdd"],[onclick*="openJobFair"],[onclick*="jfInvite"]{display:none!important;}
 .byd-tbl{table-layout:fixed;}
 .byd-tbl th:nth-child(1){width:32%;}.byd-tbl th:nth-child(2){width:11%;}.byd-tbl th:nth-child(3){width:17%;}.byd-tbl th:nth-child(4){width:20%;}.byd-tbl th:nth-child(5){width:20%;}
 .byd-tbl td{overflow:hidden;text-overflow:ellipsis;}
@@ -2157,6 +2157,28 @@ html:not(.mm) .topnav,html:not(.mm) .content{padding-left:max(32px,calc(50vw - 7
 }
 @media (min-width:1180px) and (max-width:1300px){html:not(.mm) .sidebar .nav-item,html:not(.mm) .nav-more-b{padding:0 8px;font-size:12.5px;}html:not(.mm) .sidebar .user-name{display:none;}}
 body,button,input,select,textarea,.byd-btn,.btn-add,.btn-outline{font-family:'Montserrat',Arial,sans-serif!important;}
+.vac-detail-panel .detail-body{padding:18px 24px 40px;}
+/* Portal de solicitudes */
+#apply-overlay{background:var(--byd-silver);flex-direction:column;}
+.ap-top{background:linear-gradient(#000 0 28px,#252728 28px);height:92px;flex:none;box-sizing:border-box;padding:28px max(20px,calc(50vw - 560px)) 0;display:flex;align-items:center;gap:14px;color:#fff;font-size:13px;font-weight:500;}
+.ap-top span,.cp-brand span{padding-left:14px;border-left:1px solid rgba(255,255,255,.35);}
+.ap-in{max-width:1120px;width:100%;margin:0 auto;box-sizing:border-box;padding:44px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:start;}
+.ap-hero h1{font-size:38px;line-height:1.15;font-weight:600;letter-spacing:-.8px;color:#17181A;margin:24px 0 12px;}
+.ap-hero p{font-size:16px;line-height:1.55;font-weight:500;color:#17181A;max-width:38ch;}
+.ap-foot{grid-column:1/-1;font-size:12px;color:#17181A;}
+#apply-overlay .apply-card{max-width:none;border-radius:8px;box-shadow:none;border:0;overflow:hidden;}
+#apply-overlay .apply-card-head{background:#000;}
+#apply-overlay .head-badge{background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:4px;letter-spacing:0;font-weight:500;}
+#apply-overlay .cta-btn{background:#252728;border-radius:4px;letter-spacing:0;box-shadow:none;}
+#apply-overlay .cta-btn:hover{background:#000;}
+#apply-overlay .q-input{border-radius:4px;}
+#apply-overlay .q-label{letter-spacing:0;text-transform:none;font-size:13px;}
+#apply-overlay .bot-avatar{background:#252728;border-radius:4px;}
+#apply-overlay .bot-avatar .byd-svg{height:auto;width:26px;}
+#apply-overlay .success-icon{color:var(--tp-ok);}
+.cp-brand{display:flex;align-items:center;gap:14px;letter-spacing:0!important;}
+.cp-brand span{margin:0!important;letter-spacing:0!important;color:#fff!important;font-size:13px!important;font-weight:500!important;}
+@media (max-width:860px){.ap-in{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px;}.ap-hero h1{font-size:27px;margin:0 0 8px;}.ap-hero p{font-size:14px;margin:0;}}
 </style>
 </head>
 <body style="overflow: hidden;">
@@ -2777,7 +2799,7 @@ function _flashSaved(){
     if(!el){
       el = document.createElement('div');
       el.id = 'save-flash';
-      el.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111111;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:11px;padding:8px 20px;border-radius:4px;letter-spacing:.5px;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none;';
+      el.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111111;color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;padding:8px 20px;border-radius:4px;letter-spacing:.5px;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none;';
       document.body.appendChild(el);
     }
     el.textContent = 'Saved';
@@ -3782,7 +3804,7 @@ function getFilteredVacs(){
   return state.vacancies.filter(v=>{
     const mD=state.vacFilterDept==="all"||v.department===state.vacFilterDept;
     const mS=state.vacFilterStatus==="all"||v.status===state.vacFilterStatus;
-    const mQ=!q||v.title.toLowerCase().includes(q)||v.supervisor.toLowerCase().includes(q)||v.selectedCandidate.toLowerCase().includes(q);
+    const mQ=!q||v.title.toLowerCase().includes(q)||(v.supervisor||'').toLowerCase().includes(q)||(v.selectedCandidate||'').toLowerCase().includes(q);
     return mD&&mS&&mQ;
   });
 }
@@ -3809,7 +3831,7 @@ window.showSection=function(s,el){
     s==="vacancies"?"JOB POSITION REQUISITION":
     s==="analytics"?"METRICS":
     s==="feedback"?"FEEDBACK CALLS":
-    s==="today"?"TODAY'S INTERVIEWS · NEW YORK TIME":
+    s==="today"?"ENTREVISTAS DE HOY":
     s==="avi"?"TOP PICKS FOR AVI · WEEKLY":
     s.toUpperCase();
   try{const tt=document.getElementById('topnav-title');tt.textContent=niceTitle(tt.textContent);}catch(e){}
@@ -4122,7 +4144,7 @@ window.openExitReason=function(id,stage){
     <div class="modal-body">
       <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Why is <strong>${applyEscHtml(c.name)}</strong> leaving the pipeline? This feeds the Friday report.</p>
       ${list.map((r,i)=>`<label class="xr-opt"><input type="radio" name="xr" value="${applyEscHtml(r)}" ${list.length===1?'checked':''}/> ${applyEscHtml(r)}</label>`).join('')}
-      <div class="form-group" style="margin-top:10px;"><label class="form-label">Note (optional)</label><input class="form-control" id="xr-note" placeholder="Anything Avi should know"/></div>
+      <div class="form-group" style="margin-top:10px;"><label class="form-label">Note (opcional)</label><input class="form-control" id="xr-note" placeholder="Anything Avi should know"/></div>
     </div>
     <div class="modal-footer"><button class="btn-outline" onclick="closeModal()">CANCEL</button><button class="btn-add" id="xr-go" style="background:var(--blue);color:#fff;" onclick="exitReasonSave('${id}','${stage}')">MOVE TO ${getStage(stage).label.toUpperCase()}</button></div>`;
   document.getElementById('modal-overlay').style.display='flex';
@@ -4442,7 +4464,7 @@ window.weeklyPrint=function(){
   const el=document.getElementById('weekly-page');if(!el)return;
   const css=[...document.querySelectorAll('style')].map(x=>x.outerHTML).join('');
   const win=window.open('','_blank');if(!win)return;
-  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Weekly report</title>${css}<style>body{background:#fff;padding:24px;font-family:Inter,Arial,sans-serif;}button{display:none!important;}.wk-grid{grid-template-columns:repeat(4,1fr)!important;}</style></head><body><h2 style="font-family:Inter,sans-serif;color:#0B2545;margin:0 0 12px;">BYD México · Recruiting weekly report</h2>${el.outerHTML}</body></html>`);
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Weekly report</title>${css}<style>body{background:#fff;padding:24px;font-family:Montserrat,Arial,sans-serif;}button{display:none!important;}.wk-grid{grid-template-columns:repeat(4,1fr)!important;}</style></head><body><h2 style="font-family:Montserrat,sans-serif;color:#0B2545;margin:0 0 12px;">BYD México · Recruiting weekly report</h2>${el.outerHTML}</body></html>`);
   win.document.close();setTimeout(()=>{try{win.print();}catch(e){}},400);
 };
 
@@ -4948,8 +4970,8 @@ async function renderCandDetail(){
       ['Area of Interest', c.area_of_interest],
       ['English Level',    c.english_level||c.english],
       ['Experience',       c.years_experience!=null?c.years_experience+'y':null],
-      ['Sales Exp.',       c.sales_experience===true?'Yes':c.sales_experience===false?'No':null],
-      ['In person NY/NJ',  c.onsite_ok===true?'Yes':c.onsite_ok===false?'No':null],
+      ['Exp. automotriz o energía',       c.sales_experience===true?'Yes':c.sales_experience===false?'No':null],
+      ['Presencial',  c.onsite_ok===true?'Yes':c.onsite_ok===false?'No':null],
       ['Booked Call',      c.booked_call_label],
     ].filter(([,v])=>v).map(([k,v])=>`
     <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F1F5F9;font-size:11px;">
@@ -5214,7 +5236,7 @@ function renderVacDetail(){
   document.getElementById('vdp-body').innerHTML=`
     <div class="detail-section">
       <div class="detail-section-title">REQUISITION DETAILS</div>
-      ${[["Department",d.label],["Direct Supervisor",v.supervisor],["Responsible",v.responsible],["Request Date",v.requestDate],["Approved",v.approved?"Yes — Approved":"Pending"],["Status",v.status],["Salary Offer",v.salaryOffer||"—"],["Selected Candidate",v.selectedCandidate||"—"],["Created",v.createdAt]].map(([k,val])=>`<div class="info-row"><span class="info-key">${k}</span><span class="info-val">${val}</span></div>`).join("")}
+      ${[["Department",d.label],["Direct Supervisor",v.supervisor||"—"],["Responsible",v.responsible],["Request Date",v.requestDate||v.createdAt||"—"],["Approved",v.approved?"Yes — Approved":"Pending"],["Status",v.status],["Salary Offer",v.salaryOffer||"—"],["Selected Candidate",v.selectedCandidate||"—"],["Created",v.createdAt]].map(([k,val])=>`<div class="info-row"><span class="info-key">${k}</span><span class="info-val">${val}</span></div>`).join("")}
       ${v.notes?`<div style="margin-top:10px;background:var(--light-gray);border-radius:4px;padding:10px 12px;font-size:11px;color:var(--text-secondary);line-height:1.6;">${v.notes}</div>`:""}
       ${aiContextHtml}
     </div>
@@ -5272,7 +5294,7 @@ window.openNewCandModal=function(){
       <div class="form-row nc58-3">
         <div class="form-group"><label class="form-label">Job Title</label><input class="form-control" id="nc-pos" placeholder="Ej. Ingeniero de infraestructura de carga"/></div>
         <div class="form-group"><label class="form-label">Department *</label><select class="form-control" id="nc-dept">${deptOpts}</select></div>
-        <div class="form-group"><label class="form-label">Vacancy (optional)</label><select class="form-control" id="nc-vac"><option value="">— Select vacancy —</option>${vacOpts}</select></div>
+        <div class="form-group"><label class="form-label">Vacancy (opcional)</label><select class="form-control" id="nc-vac"><option value="">— Select vacancy —</option>${vacOpts}</select></div>
       </div>
       <div class="form-row nc58-3">
         <div class="form-group"><label class="form-label">Initial Stage</label><select class="form-control" id="nc-stage">${STAGES.map(s=>`<option value="${s.id}">${s.label}</option>`).join("")}</select></div>
@@ -5993,13 +6015,13 @@ function _normPhone(p){return(p||'').replace(/\D/g,'').slice(-10);}
 function _normName(n){return(n||'').trim().toLowerCase().replace(/\s+/g,' ');}
 // ── INDEED ────────────────────────────────────────────────────
 const INDEED_EMPLOYER_URL='https://employers.indeed.com/';
-const INDEED_DEFAULT_LOCATION='New York, NY';
+const INDEED_DEFAULT_LOCATION='Ciudad de México';
 function indeedQuery(v){
   // "Sales Development Representative (SDR / Opener)" → "Sales Development Representative"
   return String(v&&v.title||'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();
 }
 function indeedResumeSearchLink(v){
-  return'https://resumes.indeed.com/search?q='+encodeURIComponent(indeedQuery(v))+'&l='+encodeURIComponent(INDEED_DEFAULT_LOCATION)+'&co=US';
+  return'https://resumes.indeed.com/search?q='+encodeURIComponent(indeedQuery(v))+'&l='+encodeURIComponent(INDEED_DEFAULT_LOCATION)+'&co=MX';
 }
 // CSV with quoted fields, commas or semicolons
 function indeedParseCsv(text){
@@ -6352,9 +6374,9 @@ function aiFlags(c){
   if(!c.email) flags.push({type:'warning',msg:'No email on file'});
   if(!c.resume&&!c.resumeStorageKey&&!c.hasResume) flags.push({type:'info',msg:'No CV attached'});
   if(!c.salary) flags.push({type:'info',msg:'Salary expectation unknown'});
-  if(!c.english&&!c.english_level) flags.push({type:'info',msg:'English level not confirmed'});
+  if(!c.english&&!c.english_level) flags.push({type:'info',msg:'Falta confirmar nivel de inglés'});
   if(c.sales_experience===false) flags.push({type:'info',msg:'No sales experience'});
-  if(c.onsite_ok===false) flags.push({type:'warning',msg:'Cannot work in person NY/NJ'});
+  if(c.onsite_ok===false) flags.push({type:'warning',msg:'No puede trabajar presencial'});
   if(c.calls&&c.calls.length>0){
     const last=new Date(c.calls[c.calls.length-1].date);
     const days=Math.floor((new Date()-last)/86400000);
@@ -7038,7 +7060,7 @@ function renderSchedule(){
     ${todayBanner()}
     ${schedCalendarCard()}
     <div class="card" style="margin-bottom:20px;">${remLinkBar(0)}</div>
-    ${CLOUD_ON?'<div class="card" id="wa-rem-card" style="margin-bottom:20px;"><div class="card-header"><span class="card-title">WhatsApp reminders · Ray-Ban Meta</span></div><div style="padding:14px 20px;font-size:12px;color:var(--text-muted);">Loading…</div></div>':''}
+    ${false?'<div class="card" id="wa-rem-card" style="margin-bottom:20px;"><div class="card-header"><span class="card-title">WhatsApp reminders · Ray-Ban Meta</span></div><div style="padding:14px 20px;font-size:12px;color:var(--text-muted);">Loading…</div></div>':''}
     <div class="card" style="margin-bottom:20px;">
       <div class="card-header">
         <span class="card-title">Scheduled Calls &amp; Interviews</span>
@@ -7693,7 +7715,7 @@ function remLinkBar(off){
   const opts=state.candidates.filter(c=>!EXIT_IDS.includes(c.stage)||c.stage==='ty_letter').slice(0,800)
     .map(c=>`<option value="${E(c.email||c.name)}">${E(c.name)}${c.email?' · '+E(c.email):''}${c.phone?' · '+E(c.phone):''}</option>`).join('');
   return`<div class="rem-linkbar">
-    <div style="font-weight:700;font-size:12px;color:var(--dark-blue);margin-bottom:6px;">➕ Link an interview from your calendar <span style="font-weight:400;color:var(--text-muted);">· type the name, email or phone, or paste the calendar event title (e.g. "Jarell Davis and Andrea Corral, 9am")</span></div>
+    <div style="font-weight:700;font-size:12px;color:var(--dark-blue);margin-bottom:6px;">➕ Link an interview from your calendar <span style="font-weight:400;color:var(--text-muted);">· escribe el nombre, correo o teléfono del candidato</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
       <input class="form-control" id="rl-who" list="rl-cands" style="flex:2;min-width:240px;font-size:12px;" placeholder="candidate@email.com or name" autocomplete="off" onkeydown="if(event.key==='Enter')remLinkAdd(${off})">
       <datalist id="rl-cands">${opts}</datalist>
@@ -8589,96 +8611,32 @@ function renderDailyUpdate(){
 // ═══════════════════════════════════════════════════════════════
 
 /* ── Constants ── */
-const APPLY_AREAS=[
-  {id:"sdr",label:"Sales – SDR / Opener"},
-  {id:"closers",label:"Sales – Funding Advisor / Closer"},
-  {id:"operations",label:"Operations / Underwriting"},
-  {id:"marketing",label:"Marketing"},
-  {id:"finance",label:"Finance"},
-  {id:"general",label:"General / Admin"},
-  {id:"other",label:"Other / Not sure yet"},
-];
-const APPLY_ENG_LEVELS=["Basic","Intermediate","Upper Intermediate","Advanced","Fluent / Native"];
-const APPLY_SOURCE_DEFAULT="LinkedIn Application Link";
+const APPLY_AREAS=[...BYD_AREAS.map(a=>({id:a.id,label:a.name})),{id:'other',label:'Otra / todavía no sé'}];
+const APPLY_ENG_LEVELS=['Básico','Intermedio','Intermedio alto','Avanzado','Fluido / nativo','No hablo inglés'];
+const APPLY_SOURCE_DEFAULT="Portal BYD";
 const APPLY_TZ="America/Mexico_City";
 
 /* ── Step definitions ── */
 // Each step has: id, title, bot message, input type, field key, required, validate
 const APPLY_STEPS=[
-  {
-    id:"name",
-    title:"What's your name?",
-    bot:`Hi there! 👋 Thank you for your interest in <strong>BYD México</strong>.<br><br>We'd love to learn a bit about you. This will only take about 2 minutes. Let's start with your <span class="highlight">full name</span>.`,
-    type:"text",field:"name",required:true,
-    placeholder:"Ej. María González",
-    validate:v=>v.trim().split(' ').length>=2||"Please enter your full name (first and last name).",
-  },
-  {
-    id:"automotive",
-    title:"Sales experience?",
-    bot:`Great to meet you, <strong>[name]</strong>! 👋<br><br>Do you have <span class="highlight">sales experience</span>? (cold calling, inside sales, SDR/BDR, appointment setting, business lending or merchant cash advance)`,
-    type:"yesno",field:"sales_experience",required:true,
-  },
-  {
-    id:"onsite",
-    title:"In-person work",
-    bot:`This role is <span class="highlight">100% in person</span> at our office in the Manhattan (NY) / New Jersey area. Can you commute and work on site every day?`,
-    type:"yesno",field:"onsite_ok",required:true,yesLabel:"Yes, I can",noLabel:"No, I can't",
-  },
-  {
-    id:"years",
-    title:"Years of experience",
-    bot:`How many years of <span class="highlight">professional experience</span> do you have in total?`,
-    type:"range",field:"years_experience",required:true,
-    min:0,max:25,defaultVal:2,
-  },
-  {
-    id:"companies",
-    title:"Previous companies",
-    bot:`Which <span class="highlight">companies</span> have you worked for? (This helps us understand your background — you can list 1 to 3)`,
-    type:"text",field:"previous_companies",required:false,
-    placeholder:"e.g. a lender, a bank, a call center — or leave blank",
-  },
-  {
-    id:"english",
-    title:"English level",
-    bot:`What is your <span class="highlight">English level</span>?`,
-    type:"chips",field:"english_level",required:true,
-    options:APPLY_ENG_LEVELS,
-  },
-  {
-    id:"area",
-    title:"Area of interest",
-    bot:`Which <span class="highlight">area</span> are you most interested in at BYD México?`,
-    type:"select",field:"area_of_interest",required:true,
-    options:APPLY_AREAS.map(a=>({value:a.id,label:a.label})),
-    placeholder:"— Select an area —",
-  },
-  {
-    id:"position",
-    title:"Position of interest",
-    bot:`What <span class="highlight">position or role</span> are you applying for or interested in?<br><br><span style="font-size:11px;color:var(--text-muted);">Select from our open vacancies or type your own.</span>`,
-    type:"combo",field:"position_of_interest",required:true,
-    placeholder:"Ej. Ingeniero de infraestructura de cargaresentative",
-  },
-  {
-    id:"calltime",
-    title:"Best time for a call",
-    bot:`When is a good time for a <span class="highlight">15-minute introductory call</span>?<br><br>We'll use this to schedule a quick screening conversation.`,
-    type:"calltime",field:"preferred_call_time",required:true,
-  },
-  {
-    id:"contact",
-    title:"Contact details",
-    bot:`Almost there! We need your <span class="highlight">phone number and email</span> to reach you.`,
-    type:"contact",field:"contact",required:true,
-  },
-  {
-    id:"resume",
-    title:"Upload your resume",
-    bot:`Last step — please <span class="highlight">upload your updated resume</span>. This is required to complete your application.`,
-    type:"upload",field:"resume",required:true,
-  },
+  {id:"name",title:"¿Cómo te llamas?",bot:`¡Hola! Gracias por tu interés en trabajar en <strong>BYD México</strong>.<br><br>Queremos conocerte un poco. Te tomará unos 2 minutos. Empecemos con tu <span class="highlight">nombre completo</span>.`,
+    type:"text",field:"name",required:true,placeholder:"Ej. María González",validate:v=>v.trim().split(/\s+/).length>=2||"Escribe tu nombre y al menos un apellido."},
+  {id:"area",title:"Área de interés",bot:`Mucho gusto, <strong>[name]</strong>.<br><br>¿En qué <span class="highlight">área</span> de BYD México te gustaría trabajar?`,
+    type:"select",field:"area_of_interest",required:true,options:APPLY_AREAS.map(a=>({value:a.id,label:a.label})),placeholder:"— Elige un área —"},
+  {id:"position",title:"Puesto de interés",bot:`¿Qué <span class="highlight">puesto</span> te interesa?`,
+    type:"combo",field:"position_of_interest",required:true,placeholder:"Ej. Ingeniero(a) de infraestructura de carga"},
+  {id:"automotive",title:"Experiencia en el sector",bot:`¿Tienes <span class="highlight">experiencia en el sector automotriz o de energía</span>? Cuentan agencias, armadoras, autopartes, energía solar y carga eléctrica.`,
+    type:"yesno",field:"sales_experience",required:true,yesLabel:"Sí, tengo",noLabel:"No, todavía no"},
+  {id:"years",title:"Años de experiencia",bot:`¿Cuántos años de <span class="highlight">experiencia laboral</span> tienes en total?`,
+    type:"range",field:"years_experience",required:true,min:0,max:25,defaultVal:2},
+  {id:"companies",title:"Empresas anteriores",bot:`¿En qué <span class="highlight">empresas</span> has trabajado? Puedes escribir de una a tres.`,
+    type:"text",field:"previous_companies",required:false,placeholder:"Ej. una agencia automotriz. Puedes dejarlo en blanco"},
+  {id:"english",title:"Nivel de inglés",bot:`¿Cuál es tu <span class="highlight">nivel de inglés</span>?`,type:"chips",field:"english_level",required:true,options:APPLY_ENG_LEVELS},
+  {id:"onsite",title:"Trabajo presencial",bot:`Algunos puestos son <span class="highlight">presenciales</span>. ¿Podrías trabajar en sitio?`,
+    type:"yesno",field:"onsite_ok",required:true,yesLabel:"Sí, puedo",noLabel:"No puedo"},
+  {id:"calltime",title:"Horario para llamarte",bot:`¿En qué horario prefieres que te llamemos? Es una <span class="highlight">llamada breve</span> para conocerte.`,type:"calltime",field:"preferred_call_time",required:true},
+  {id:"contact",title:"Datos de contacto",bot:`Ya casi terminamos. ¿Cuál es tu <span class="highlight">teléfono y correo</span>?`,type:"contact",field:"contact",required:true},
+  {id:"resume",title:"Tu CV",bot:`Último paso: <span class="highlight">sube tu CV actualizado</span> para enviar tu solicitud.`,type:"upload",field:"resume",required:true},
 ];
 
 /* ── Application state ── */
@@ -8694,9 +8652,7 @@ let applyAppState={
 };
 
 /* ── Open vacancies (in prod: fetch from /api/vacancies) ── */
-const APPLY_OPEN_VACANCIES=[
-  "Sales Development Representative (SDR / Opener)",
-];
+const APPLY_OPEN_VACANCIES=[];
 
 /* ── Restore draft from sessionStorage ── */
 function loadDraft(){
@@ -8727,7 +8683,7 @@ function saveDraft(){
 /* ── Helpers ── */
 function applyUid(){return Math.random().toString(36).slice(2,9).toUpperCase();}
 function resolveBotMsg(msg){
-  return msg.replace(/\[name\]/g,applyAppState.answers.name?applyAppState.answers.name.split(' ')[0]:'there');
+  return msg.replace(/\[name\]/g,applyAppState.answers.name?applyEscHtml(applyAppState.answers.name.split(' ')[0]):'');
 }
 
 /* ── Generate available time slots ──
@@ -8805,9 +8761,9 @@ function buildOutlookLink(slot,answers){
 
 /* ── Render the step progress bar ── */
 function renderProgress(current){
-  const labels=["About You","Experience","Skills","Contact","Resume"];
+  const labels=["Tú","Puesto","Experiencia","Perfil","Contacto"];
   // Map steps 0-9 into 5 progress groups
-  const groupMap=[0,0,1,1,2,2,2,3,3,4];
+  const groupMap=[0,1,1,2,2,2,3,3,4,4,4];
   const currentGroup=groupMap[Math.min(current,groupMap.length-1)];
   const dots=labels.map((l,i)=>{
     const cls=i<currentGroup?'done':i===currentGroup?'active':'';
@@ -8821,14 +8777,14 @@ function renderProgress(current){
 /* ── Render a single step ── */
 function renderStep(stepIdx){
   const step=APPLY_STEPS[stepIdx];
-  if(!step){renderPortalCalendar();return;}
+  if(!step)return;
   const botMsg=resolveBotMsg(step.bot);
   let inputHtml='';
 
   if(step.type==='text'){
     const val=applyAppState.answers[step.field]||'';
     inputHtml=`
-      <label class="q-label">${step.title}${step.required?'<span class="req"> *</span>':' <span style="font-size:8px;font-weight:400;color:var(--text-muted);">(optional)</span>'}</label>
+      <label class="q-label">${step.title}${step.required?'<span class="req"> *</span>':' <span style="font-size:8px;font-weight:400;color:var(--text-muted);">(opcional)</span>'}</label>
       <input class="q-input" id="q-inp" type="text" placeholder="${step.placeholder||''}" value="${applyEscHtml(val)}" autocomplete="${step.id==='name'?'name':'off'}"/>
       <div class="q-error" id="q-err"></div>`;
   }
@@ -8836,8 +8792,8 @@ function renderStep(stepIdx){
     const val=applyAppState.answers[step.field];
     inputHtml=`
       <div class="choice-grid">
-        <div class="choice-chip ${val===true?'selected-yes':''}" id="chip-yes" onclick="selectYesNo(true)">✓ ${step.yesLabel||'Yes, I do'}</div>
-        <div class="choice-chip ${val===false?'selected-no':''}" id="chip-no" onclick="selectYesNo(false)">✗ ${step.noLabel||'No experience'}</div>
+        <div class="choice-chip ${val===true?'selected-yes':''}" id="chip-yes" onclick="selectYesNo(true)">✓ ${step.yesLabel||'Sí'}</div>
+        <div class="choice-chip ${val===false?'selected-no':''}" id="chip-no" onclick="selectYesNo(false)">✗ ${step.noLabel||'No'}</div>
       </div>
       <div class="q-error" id="q-err"></div>`;
   }
@@ -8845,10 +8801,10 @@ function renderStep(stepIdx){
     const val=applyAppState.answers[step.field]??step.defaultVal;
     inputHtml=`
       <div class="range-wrap">
-        <div class="range-val" id="range-display">${val===0?'Less than 1':val>=25?'25+':val} year${val!==1?'s':''}</div>
+        <div class="range-val" id="range-display">${val===0?'Menos de 1':val>=25?'25 o más':val} año${val>1?'s':''}</div>
         <input class="q-input range-inp" id="q-inp" type="range" min="${step.min}" max="${step.max}" value="${val}"
-          oninput="document.getElementById('range-display').textContent=(this.value==0?'Less than 1':this.value>=25?'25+':this.value)+' year'+(this.value!=1?'s':'')"/>
-        <div class="range-labels"><span class="range-lbl">&lt; 1 yr</span><span class="range-lbl">5 yrs</span><span class="range-lbl">10 yrs</span><span class="range-lbl">25+ yrs</span></div>
+          oninput="document.getElementById('range-display').textContent=(this.value==0?'Menos de 1':this.value>=25?'25 o más':this.value)+' año'+(this.value>1?'s':'')"/>
+        <div class="range-labels"><span class="range-lbl">0</span><span class="range-lbl">5</span><span class="range-lbl">10 yrs</span><span class="range-lbl">25+</span></div>
       </div>`;
   }
   else if(step.type==='chips'){
@@ -8870,22 +8826,22 @@ function renderStep(stepIdx){
       <div class="q-error" id="q-err"></div>`;
   }
   else if(step.type==='combo'){
-    const val=applyAppState.answers[step.field]||'';
+    const val=applyAppState.answers[step.field]||'',none=!APPLY_OPEN_VACANCIES.length;
     inputHtml=`
       <label class="q-label">${step.title}<span class="req"> *</span></label>
-      <select class="q-input q-select" id="q-inp" onchange="if(this.value==='__custom__')document.getElementById('custom-pos').style.display='block';else document.getElementById('custom-pos').style.display='none';">
-        <option value="">— Select a position —</option>
+      <select ${none?'hidden':''} class="q-input q-select" id="q-inp" onchange="if(this.value==='__custom__')document.getElementById('custom-pos').style.display='block';else document.getElementById('custom-pos').style.display='none';">
+        <option value="">— Elige un puesto —</option>
         ${APPLY_OPEN_VACANCIES.map(v=>`<option value="${applyEscHtml(v)}" ${val===v?'selected':''}>${applyEscHtml(v)}</option>`).join('')}
-        <option value="__custom__" ${!APPLY_OPEN_VACANCIES.includes(val)&&val?'selected':''}>✏ Type my own position…</option>
+        <option value="__custom__" ${none||(!APPLY_OPEN_VACANCIES.includes(val)&&val)?'selected':''}>Escribir otro puesto</option>
       </select>
-      <input class="q-input" id="custom-pos" type="text" placeholder="Type your position of interest…"
+      <input class="q-input" id="custom-pos" type="text" placeholder="Ej. Ingeniero(a) de infraestructura de carga"
         value="${!APPLY_OPEN_VACANCIES.includes(val)?applyEscHtml(val):''}"
-        style="margin-top:8px;display:${!APPLY_OPEN_VACANCIES.includes(val)&&val?'block':'none'};"/>
+        style="margin-top:8px;display:${none||(!APPLY_OPEN_VACANCIES.includes(val)&&val)?'block':'none'};"/>
       <div class="q-error" id="q-err"></div>`;
   }
   else if(step.type==='calltime'){
     const val=applyAppState.answers[step.field]||'';
-    const timeOpts=["Morning (9–12pm)","Early afternoon (12–2pm)","Afternoon (2–5pm)","Flexible / Any time"];
+    const timeOpts=["Mañana (9 a 12)","Mediodía (12 a 2)","Tarde (2 a 6)","Cualquier horario"];
     inputHtml=`
       <div class="choice-grid">
         ${timeOpts.map(o=>`<div class="choice-chip ${val===o?'selected':''}" onclick="selectChip(this,'${applyEscHtml(o)}')">${o}</div>`).join('')}
@@ -8896,11 +8852,11 @@ function renderStep(stepIdx){
     const phone=applyAppState.answers.phone||'';
     const email=applyAppState.answers.email||'';
     inputHtml=`
-      <label class="q-label">Phone Number <span class="req">*</span></label>
+      <label class="q-label">Teléfono <span class="req">*</span></label>
       <input class="q-input" id="q-phone" type="tel" placeholder="+52 55 1234 5678" value="${applyEscHtml(phone)}" autocomplete="tel"/>
       <div class="q-error" id="q-phone-err"></div>
-      <label class="q-label" style="margin-top:14px;">Email Address <span class="req">*</span></label>
-      <input class="q-input" id="q-email" type="email" placeholder="your@email.com" value="${applyEscHtml(email)}" autocomplete="email"/>
+      <label class="q-label" style="margin-top:14px;">Correo electrónico <span class="req">*</span></label>
+      <input class="q-input" id="q-email" type="email" placeholder="tu@correo.com" value="${applyEscHtml(email)}" autocomplete="email"/>
       <div class="q-error" id="q-email-err"></div>`;
   }
   else if(step.type==='upload'){
@@ -8910,8 +8866,8 @@ function renderStep(stepIdx){
         <input type="file" id="file-inp" accept=".pdf,.doc,.docx" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;" onchange="handleFileUpload(this)"/>
         <div class="upload-icon">${hasFile?'✅':'📄'}</div>
         ${hasFile
-          ?`<div class="upload-done">✓ ${applyEscHtml(applyAppState.resumeName)}</div><div class="upload-fname">${Math.round(applyAppState.resumeSize/1024)} KB · Tap to replace</div>`
-          :`<div class="upload-title">Tap to upload your Resume / CV</div><div class="upload-sub">PDF, DOC, or DOCX · Max 5 MB · Required</div>`}
+          ?`<div class="upload-done">✓ ${applyEscHtml(applyAppState.resumeName)}</div><div class="upload-fname">${Math.round(applyAppState.resumeSize/1024)} KB · Toca para cambiarlo</div>`
+          :`<div class="upload-title">Toca para subir tu CV</div><div class="upload-sub">PDF o Word (DOCX), hasta 20 MB</div>`}
       </div>
       <div class="q-error" id="q-err"></div>`;
   }
@@ -8920,24 +8876,24 @@ function renderStep(stepIdx){
   card.innerHTML=`
     <div class="apply-card-head">
       <div class="apply-card-head-top">
-        <span class="head-badge">STEP ${stepIdx+1} OF ${APPLY_STEPS.length}</span>
+        <span class="head-badge">Paso ${stepIdx+1} de ${APPLY_STEPS.length}</span>
       </div>
-      <div class="apply-card-title">Join BYD México</div>
-      <div class="apply-card-subtitle">Short application — complete in ~2 minutes</div>
+      <div class="apply-card-title">Tu solicitud</div>
+      <div class="apply-card-subtitle">Solicitud breve, unos 2 minutos</div>
       ${renderProgress(stepIdx)}
     </div>
     <div class="bot-area">
       <div class="bot-msg">
-        <div class="bot-avatar">💼</div>
+        <div class="bot-avatar"><svg class="byd-svg" viewBox="0 0 104 21" role="img" aria-label="BYD"><path d="M23.46.377c-1.62-.03-8.65-.05-12.75-.05H0v3.85c8.62 0 18.85-.02 23.33.05.8.01 1.59.09 2.22.65.59.52.79 1.34.53 2.05-.42 1.15-1.59 1.43-2.75 1.45-1.78.03-6.65.04-10.29.04-8.93.01-5.06 0-13.04 0v3.84c8.62 0 18.87-.02 23.33.05 1.39.02 2.86.5 2.86 2.06s-1.47 2.06-2.86 2.08c-4.45.07-14.71.05-23.33.05v3.85c8.65 0 19.97.03 23.46-.05 1.84-.04 4.57-.51 6.15-2.91 1.49-2.25 1.13-5.18-.83-7.05 1.96-1.88 2.32-4.81.83-7.05-1.59-2.4-4.31-2.86-6.15-2.91zM92.18.435c-2.28-.05-5.73-.08-8.77-.09-7.42-.03-2.96-.02-10.03-.02v3.86c7.53 0 12.8-.06 18.61.1 1.71.05 3.54.23 5.19 1.37 1.56 1.08 2.49 2.81 2.49 4.67 0 1.86-.9 3.59-2.46 4.68-1.65 1.14-3.48 1.32-5.19 1.37-5.81.16-11.09.1-18.61.1l-.03 3.86c7.57 0 13.01.03 18.8-.11 2.32-.05 5.17-.32 7.81-2.21 2.5-1.79 4.01-4.6 4.01-7.7 0-3.1-1.51-5.91-4.01-7.7v.03C97.36.755 94.5.485 92.18.435zM39.61 6.267c-.01-1.86 0-4.06 0-5.94h-4.45c0 1.9-.04 5.76.04 7.63.15 3.62 1.33 4.75 5.03 4.88 2.57.09 4.6.06 8.15.05v-3.88c-2.84 0-4 0-6.1-.03-2.02-.04-2.66-.7-2.67-2.71zM56.07 9.007zm.01 3.88zm-.02 0zm-.01-3.88zm.02 0c2.08 0 4.62-.01 5.58-.03 2.02-.04 2.66-.68 2.67-2.64h.03V.327h4.44v5.84c-.01.68-.02 1.3-.04 1.79-.15 3.65-1.34 4.76-5.27 4.88-1.28.05-4.68.05-7.4.05h-.53v7.46h-5.23V9.007h5.75z"/></svg></div>
         <div class="bot-bubble">${botMsg}</div>
       </div>
     </div>
     <div class="input-area">
       ${inputHtml}
       <button class="cta-btn" id="next-btn" onclick="nextStep()">
-        ${stepIdx===APPLY_STEPS.length-1?'Submit Application ✓':'Continue →'}
+        ${stepIdx===APPLY_STEPS.length-1?'Enviar solicitud':'Continuar'}
       </button>
-      ${stepIdx>0?`<button class="back-btn" onclick="prevStep()">← Back</button>`:''}
+      ${stepIdx>0?`<button class="back-btn" onclick="prevStep()">← Regresar</button>`:''}
     </div>`;
   // Auto-focus text input
   setTimeout(()=>{
@@ -8956,8 +8912,7 @@ function nextStep(){
     applyAppState.step++;
     renderStep(applyAppState.step);
   }else{
-    // All steps done — render calendar scheduling
-    renderPortalCalendar();
+    submitApplication();
   }
 }
 
@@ -8973,40 +8928,40 @@ function validateStep(){
 
   if(step.type==='text'&&step.required){
     const v=(document.getElementById('q-inp')?.value||'').trim();
-    if(!v){showErr('q-err','This field is required.');document.getElementById('q-inp')?.classList.add('err');return false;}
+    if(!v){showErr('q-err','Este campo es obligatorio.');document.getElementById('q-inp')?.classList.add('err');return false;}
     if(step.validate){const r=step.validate(v);if(r!==true){showErr('q-err',r);document.getElementById('q-inp')?.classList.add('err');return false;}}
     document.getElementById('q-inp')?.classList.remove('err');hideErr('q-err');
   }
   if(step.type==='yesno'&&step.required){
-    if(applyAppState.answers[step.field]===undefined){showErr('q-err','Please select an option.');return false;}
+    if(applyAppState.answers[step.field]===undefined){showErr('q-err','Elige una opción.');return false;}
   }
   if((step.type==='chips'||step.type==='calltime')&&step.required){
-    if(!applyAppState.answers[step.field]){showErr('q-err','Please select an option.');return false;}
+    if(!applyAppState.answers[step.field]){showErr('q-err','Elige una opción.');return false;}
   }
   if(step.type==='select'&&step.required){
     const v=document.getElementById('q-inp')?.value||'';
-    if(!v){showErr('q-err','Please select an option.');document.getElementById('q-inp')?.classList.add('err');return false;}
+    if(!v){showErr('q-err','Elige una opción.');document.getElementById('q-inp')?.classList.add('err');return false;}
     document.getElementById('q-inp')?.classList.remove('err');hideErr('q-err');
   }
   if(step.type==='combo'){
     const sel=document.getElementById('q-inp')?.value||'';
     const custom=(document.getElementById('custom-pos')?.value||'').trim();
     const final=sel==='__custom__'?custom:sel;
-    if(!final){showErr('q-err','Please select or type a position.');return false;}
+    if(!final){showErr('q-err','Elige o escribe un puesto.');return false;}
     hideErr('q-err');
   }
   if(step.type==='contact'){
     const phone=(document.getElementById('q-phone')?.value||'').trim();
     const email=(document.getElementById('q-email')?.value||'').trim();
     let ok=true;
-    if(!phone||phone.replace(/\D/g,'').length<7){showErr('q-phone-err','Please enter a valid phone number.');document.getElementById('q-phone')?.classList.add('err');ok=false;}
+    if(!phone||phone.replace(/\D/g,'').length<10){showErr('q-phone-err','Escribe un teléfono válido, a 10 dígitos.');document.getElementById('q-phone')?.classList.add('err');ok=false;}
     else{document.getElementById('q-phone')?.classList.remove('err');document.getElementById('q-phone-err')?.classList.remove('show');}
-    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('q-email-err','Please enter a valid email address.');document.getElementById('q-email')?.classList.add('err');ok=false;}
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('q-email-err','Escribe un correo válido.');document.getElementById('q-email')?.classList.add('err');ok=false;}
     else{document.getElementById('q-email')?.classList.remove('err');document.getElementById('q-email-err')?.classList.remove('show');}
     if(!ok)return false;
   }
   if(step.type==='upload'){
-    if(!applyAppState.resumeName){showErr('q-err','Please upload your resume to continue.');document.getElementById('upload-zone')?.classList.add('err');return false;}
+    if(!applyAppState.resumeName){showErr('q-err','Sube tu CV para continuar.');document.getElementById('upload-zone')?.classList.add('err');return false;}
     document.getElementById('upload-zone')?.classList.remove('err');hideErr('q-err');
   }
   return true;
@@ -9052,9 +9007,9 @@ window.selectChip=function(el,val){
 window.handleFileUpload=function(inp){
   const f=inp.files[0];
   if(!f)return;
-  if(f.size>RESUME_MAX_BYTES){alert('File is too large. Maximum 20 MB per file.');inp.value='';return;}
+  if(f.size>RESUME_MAX_BYTES){alert('El archivo pesa más de 20 MB.');inp.value='';return;}
   const ext=f.name.split('.').pop().toLowerCase();
-  if(!['pdf','doc','docx'].includes(ext)){alert('Please upload a PDF, DOC, or DOCX file.');inp.value='';return;}
+  if(!['pdf','doc','docx'].includes(ext)){alert('Sube tu CV en PDF o Word.');inp.value='';return;}
   const reader=new FileReader();
   reader.onload=async function(e){
     // Store file in IndexedDB — portal gets a temporary key until the candidate id is known
@@ -9079,7 +9034,7 @@ window.handleFileUpload=function(inp){
       zone.classList.add('has-file');zone.classList.remove('err');
       zone.innerHTML=`<input type="file" id="file-inp" accept=".pdf,.doc,.docx" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;" onchange="handleFileUpload(this)"/>
         <div class="upload-done">${applyEscHtml(f.name)}</div>
-        <div class="upload-fname">${Math.round(f.size/1024)} KB · Tap to replace</div>`;
+        <div class="upload-fname">${Math.round(f.size/1024)} KB · Toca para cambiarlo</div>`;
     }
     document.getElementById('q-err')?.classList.remove('show');
     saveDraft();
@@ -9167,7 +9122,7 @@ window.selectSlot=function(dateKey,time,dateLabel){
 /* ── Final submission ── */
 window.submitApplication=function(){
   const btn=document.querySelector('.cta-btn');
-  if(btn){btn.disabled=true;btn.textContent='Submitting…';}
+  if(btn){btn.disabled=true;btn.textContent='Enviando…';}
   setTimeout(()=>{
     try{
       const now=new Date();
@@ -9275,8 +9230,8 @@ window.submitApplication=function(){
       if(CLOUD_ON){
         portalCloudSubmit(candidatePayload,applicationPayload).then(_done).catch(err=>{
           console.error('Cloud submit failed:',err);
-          if(btn){btn.disabled=false;btn.textContent='Try Again';}
-          alert('We could not send your application. Please check your internet connection and try again.');
+          if(btn){btn.disabled=false;btn.textContent='Intentar de nuevo';}
+          alert('No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.');
         });
         return;
       }
@@ -9284,22 +9239,22 @@ window.submitApplication=function(){
 
     }catch(err){
       console.error('Submit error:',err);
-      if(btn){btn.disabled=false;btn.textContent='Try Again';}
-      alert('Something went wrong. Please try again.');
+      if(btn){btn.disabled=false;btn.textContent='Intentar de nuevo';}
+      alert('Algo salió mal. Inténtalo de nuevo.');
     }
   },700);
 }
 
 function buildCandidateNotes(a,refNo){
-  return`LinkedIn Application — Ref: ${refNo}\n`+
-    `Sales experience: ${a.sales_experience?'Yes':'No'}\n`+
-    `In person NY/NJ: ${a.onsite_ok?'Yes':'No'}\n`+
-    `Years of experience: ${a.years_experience||0}\n`+
-    `Previous companies: ${a.previous_companies||'Not provided'}\n`+
-    `English level: ${a.english_level||'—'}\n`+
-    `Area of interest: ${a.area_of_interest||'—'}\n`+
-    `Position of interest: ${a.position_of_interest||'—'}\n`+
-    `Preferred call time: ${a.preferred_call_time||'—'}\n`+
+  return`Solicitud del portal — Ref: ${refNo}\n`+
+    `Experiencia automotriz o energía: ${a.sales_experience?'Sí':'No'}\n`+
+    `Puede trabajar presencial: ${a.onsite_ok?'Sí':'No'}\n`+
+    `Años de experiencia: ${a.years_experience||0}\n`+
+    `Empresas anteriores: ${a.previous_companies||'No indicó'}\n`+
+    `Inglés: ${a.english_level||'—'}\n`+
+    `Área de interés: ${(APPLY_AREAS.find(x=>x.id===a.area_of_interest)||{}).label||'—'}\n`+
+    `Puesto de interés: ${a.position_of_interest||'—'}\n`+
+    `Horario para llamar: ${a.preferred_call_time||'—'}\n`+
     (applyAppState.selectedSlot?`Booked screening call: ${applyAppState.selectedSlot.dateLabel} at ${applyAppState.selectedSlot.time} MX time\n`:'');
 }
 
@@ -9333,14 +9288,14 @@ function renderSuccess(name,refNo,slot,answers,cand){
 
   card.innerHTML=`
     <div class="success-screen">
-      <div class="success-icon">🎉</div>
-      <div class="success-title">Thank You, ${applyEscHtml(first)}!</div>
+      <div class="success-icon">✓</div>
+      <div class="success-title">Gracias, ${applyEscHtml(first)}</div>
       <div class="success-sub">
-        Your application has been received successfully at <strong>BYD México</strong>.<br>
-        Our team will review your profile and contact you within the next few business days.
+        Recibimos tu solicitud en <strong>BYD México</strong>.<br>
+        El equipo de talento revisará tu perfil.
       </div>
       <div class="success-ref">${applyEscHtml(refNo)}</div>
-      <p style="font-size:10px;color:var(--text-muted);margin-bottom:20px;">Reference number — save this for your records</p>
+      <p style="font-size:10px;color:var(--text-muted);margin-bottom:20px;">Guarda este número de referencia</p>
 
       ${slot?`
       <div class="cal-confirm-card">
@@ -9353,15 +9308,10 @@ function renderSuccess(name,refNo,slot,answers,cand){
         </div>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-bottom:16px;">The recruiter will also receive a calendar notification.</p>`
-      :`<p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">If your profile matches, we'll reach out to schedule a call.</p>`}
+      :`<p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Si tu perfil coincide con una vacante, te contactaremos para agendar una llamada.</p>`}
 
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-        <a class="back-btn" href="${mailLink}" style="text-decoration:none;display:block;text-align:center;">
-          ✉ Send Email to Recruiter
-        </a>
-      </div>
       <p style="font-size:9px;color:var(--text-muted);margin-top:20px;line-height:1.6;">
-        BYD México · Confidential · Your data is used only for recruitment purposes
+        BYD México · Usamos tus datos solo para reclutamiento
       </p>
     </div>`;
 }
@@ -10462,7 +10412,7 @@ var _saveSt={kind:'',at:0,err:''};
 function _saveStatus(kind,err){
   _saveSt={kind,at:Date.now(),err:err?String(err.message||err).slice(0,200):''};
   if(!document.getElementById('ss-style')){const st=document.createElement('style');st.id='ss-style';st.textContent=`
-#save-state{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:Inter,sans-serif;font-size:11px;font-weight:700;padding:8px 14px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:opacity .4s;display:flex;align-items:center;gap:8px;max-width:360px;}
+#save-state{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;padding:8px 14px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:opacity .4s;display:flex;align-items:center;gap:8px;max-width:360px;}
 #save-state.ss-saving{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;}
 #save-state.ss-saved{background:#111111;color:#fff;}
 #save-state.ss-failed{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;}
@@ -11044,31 +10994,20 @@ const JOB_BOARDS=[
   {id:'referral',name:'Referrals and social',src:'Referral',color:'#64748B',post:'',price:'Free · WhatsApp, Instagram, friends'},
 ];
 const jaBoard=id=>JOB_BOARDS.find(b=>b.id===id);
-const JA_TEMPLATES={
-  sdr:{payMin:19,payMax:24,payUnit:'hour',schedule:'Full time, on site, Monday to Friday',
-    summary:"As a Sales Development Representative, you are the first voice a business owner hears from BYD México. You call business owners from company-provided lead lists, learn about their business and funding needs, qualify the opportunity, and hand qualified prospects to a Funding Advisor. This is a full-time, in-office phone sales role with a structured 12-month development program that can prepare you for a Funding Advisor position.",
-    duties:"Make a high volume of outbound calls to business owners using company-provided leads\nQualify prospects and schedule them with a Funding Advisor\nHand off each opportunity with complete, accurate CRM notes\nManage follow-ups and callbacks on time\nFollow approved scripts and calling compliance rules\nJoin coaching, call reviews and product training",
-    quals:"Clear, confident spoken English and a professional phone manner\nComfortable making many calls a day and handling rejection\nBasic computer skills; able to learn a CRM and dialer\nAble to work full time on site at our New York City office\nNice to have: 6+ months of phone sales, call center or customer service experience\nNice to have: Spanish or another second language",
-    benefits:"Paid hourly base from day one plus monthly commission under a written plan\nCompany-provided leads\nPaid safe and sick leave\nNew York Paid Family Leave and disability coverage\nA documented path to Funding Advisor"},
-  closers:{payMin:50000,payMax:65000,payUnit:'year',schedule:'Full time, on site',
-    summary:"As a Funding Advisor, you own each opportunity from the first qualified conversation through funding and renewal. You will understand the business owner's needs, present suitable funding options accurately, coordinate documents with underwriting and funding partners, negotiate within approved parameters and close eligible transactions.",
-    duties:"Run discovery calls with qualified business owners handed off by SDRs\nPresent funding options and explain key terms accurately\nCollect and review applications and bank statements\nWork with underwriting and funding partners until the deal funds\nHandle objections, negotiate and close\nBuild relationships that lead to renewals and referrals",
-    quals:"2+ years of quota-carrying sales with closing responsibility, preferably by phone\nStrong negotiation and objection-handling skills\nAble to read basic business financial information, such as bank statements\nOrganized pipeline management in a CRM\nAble to work full time on site at our New York City office",
-    benefits:"Base salary plus commission\nPaid safe and sick leave\nNew York Paid Family Leave and disability coverage\nMentoring role with the SDR team"},
-};
-const JA_EEO="BYD México is an equal opportunity employer. We do not discriminate on the basis of any characteristic protected by law. Applicants who need a reasonable accommodation during the hiring process can contact us.";
+const JA_TEMPLATES={};
+const JA_EEO="BYD México valora la diversidad y no discrimina por ningún motivo. Si necesitas algún ajuste para participar en el proceso, avísanos.";
 const JA_BIAS=[['rockstar','skilled'],['ninja','expert'],['guru','specialist'],['young','energetic'],['digital native','comfortable with digital tools'],['aggressive','driven'],['he','they'],['his','their'],['native english','fluent in English'],['culture fit','culture add'],['no experience necessary','training provided']];
 const jaLines=t=>String(t||'').split('\n').map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
 const jaE=s=>applyEscHtml(s);
 function jaAd(v){
-  if(!v.ad){const t=JA_TEMPLATES[v.department]||null;v.ad={title:v.title,location:'New York, NY',payMin:'',payMax:'',payUnit:'hour',schedule:'Full time, on site',summary:'',duties:'',quals:'',benefits:'',boards:{},createdAt:new Date().toISOString()};if(t)Object.assign(v.ad,{payMin:t.payMin,payMax:t.payMax,payUnit:t.payUnit,schedule:t.schedule});}
+  if(!v.ad){const t=JA_TEMPLATES[v.department]||null;v.ad={title:v.title,location:'Ciudad de México',payMin:'',payMax:'',payUnit:'month',schedule:'Tiempo completo, presencial',summary:'',duties:'',quals:'',benefits:'',boards:{},createdAt:new Date().toISOString()};if(t)Object.assign(v.ad,{payMin:t.payMin,payMax:t.payMax,payUnit:t.payUnit,schedule:t.schedule});}
   if(!v.ad.boards)v.ad.boards={};
   return v.ad;
 }
 function jaPay(ad){
   if(!(+ad.payMin&&+ad.payMax))return'';
   const f=n=>ad.payUnit==='hour'?'$'+(+n).toFixed(2):'$'+(+n).toLocaleString('en-US');
-  return f(ad.payMin)+' – '+f(ad.payMax)+(ad.payUnit==='hour'?' per hour':' per year');
+  return f(ad.payMin)+' – '+f(ad.payMax)+(ad.payUnit==='hour'?' por hora':' al mes');
 }
 function jaApplyLink(v,bid){
   const base=location.origin+location.pathname;
@@ -11082,7 +11021,7 @@ function jaText(v,bid){
     'The role',ad.summary,'',
     'What you will do',L(ad.duties),'',
     'What you need',L(ad.quals),'',
-    'Pay and benefits',(jaPay(ad)?'Pay: '+jaPay(ad)+(v.department==='sdr'||v.department==='closers'?', plus commission under a written plan. Earnings depend on performance and are not guaranteed.':'')+'\n':'')+L(ad.benefits),'',
+    'Pay and benefits',(jaPay(ad)?'Pay: '+jaPay(ad)+(v.department==='sdr'||v.department==='closers'?', más comisiones':'')+'\n':'')+L(ad.benefits),'',
     'How to apply','Apply in about 3 minutes (no account needed): '+jaApplyLink(v,bid),'',
     JA_EEO].join('\n').replace(/\n{3,}/g,'\n\n');
 }
@@ -11178,9 +11117,9 @@ function renderJobAdEditor(v){
   <div class="ja-grid" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;">
     <div class="card"><div class="card-header"><span class="card-title">THE AD</span><span style="font-size:10px;color:var(--text-muted);">Saves as you type</span></div><div class="card-body">
       ${F('title','Job title on the boards','Sales Development Representative')}
-      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${F('location','Location','New York, NY')}${F('schedule','Schedule','Full time, on site')}</div>
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${F('location','Location','Ciudad de México')}${F('schedule','Schedule','Full time, on site')}</div>
       <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">${F('payMin','Pay from','19','number')}${F('payMax','Pay to','24','number')}
-        <div class="form-group"><label class="form-label">Per</label><select class="form-control" onchange="jaSet('${v.id}','payUnit',this.value)"><option value="hour" ${ad.payUnit==='hour'?'selected':''}>Hour</option><option value="year" ${ad.payUnit==='year'?'selected':''}>Year</option></select></div></div>
+        <div class="form-group"><label class="form-label">Per</label><select class="form-control" onchange="jaSet('${v.id}','payUnit',this.value)"><option value="hour" ${ad.payUnit==='hour'?'selected':''}>Hora</option><option value="year" ${ad.payUnit==='year'?'selected':''}>Mes</option></select></div></div>
       ${T('summary','About the role',5)}${T('duties','What you will do (one per line)',6)}${T('quals','What you need (one per line)',6)}${T('benefits','Pay and benefits (one per line)',4)}
       <div style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">The equal opportunity line and the apply link are added to every ad automatically. Only list benefits leadership has approved.</div>
     </div></div>
@@ -11225,7 +11164,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .ja-bar-row{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;font-size:11px;margin-bottom:8px}
 .ja-bar{display:block;height:14px;background:var(--light-gray);border-radius:3px;overflow:hidden}.ja-bar i{display:block;height:100%;border-radius:3px}
 .ja-check{display:flex;gap:8px;padding:6px 0;border-top:1px dashed var(--mid-gray);color:#AE2020}.ja-check.ok{color:var(--blue)}.ja-check>span{font-weight:800}
-.ja-pre{white-space:pre-wrap;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.55;margin:0;max-height:60vh;overflow:auto;color:var(--text-primary)}
+.ja-pre{white-space:pre-wrap;font-family:Montserrat,Arial,sans-serif;font-size:12px;line-height:1.55;margin:0;max-height:60vh;overflow:auto;color:var(--text-primary)}
 @media (max-width:1000px){.ja-grid{grid-template-columns:1fr!important}}
 </style>`);
 
@@ -11234,7 +11173,7 @@ function _applyQ(){try{return new URLSearchParams(location.search);}catch(e){ret
 function applySrcParam(){const s=(_applyQ().get('src')||'').toLowerCase();return JOB_BOARDS.some(b=>b.id===s)||s==='careers'||s==='website'?s:'';}
 function applyJobParam(){return String(_applyQ().get('job')||'').replace(/[^\w-]/g,'').slice(0,40);}
 function applySourceLabel(){if(applySrcParam()==='careers')return'Careers page';if(applySrcParam()==='website')return'Company Website';const b=jaBoard(applySrcParam());return b?b.src+' job ad':APPLY_SOURCE_DEFAULT;}
-function applyTagList(){if(applySrcParam()==='careers')return['Careers page','Portal Applicant'];if(applySrcParam()==='website')return['Website','Portal Applicant'];const b=jaBoard(applySrcParam());return b?['Job ad: '+b.name,'Portal Applicant']:['LinkedIn Application','Portal Applicant'];}
+function applyTagList(){if(applySrcParam()==='careers')return['Careers page','Portal Applicant'];if(applySrcParam()==='website')return['Website','Portal Applicant'];const b=jaBoard(applySrcParam());return b?['Job ad: '+b.name,'Portal Applicant']:['Portal BYD'];}
 function applyPrefillFromLink(){
   const t=_applyQ().get('t');
   if(t&&!applyAppState.answers.position_of_interest){applyAppState.answers.position_of_interest=t.slice(0,80);if(!APPLY_OPEN_VACANCIES.includes(applyAppState.answers.position_of_interest))APPLY_OPEN_VACANCIES.unshift(applyAppState.answers.position_of_interest);}
@@ -11395,7 +11334,7 @@ renderCandDetail=async function(){
     const id=state.selectedCandId,body=document.getElementById('dp-body');
     if(!id||!body||!CLOUD_ON||!_cloudAuth||document.getElementById('dp-dbhist'))return r;
     const el=document.createElement('div');el.id='dp-dbhist';el.style.cssText='margin:16px 20px 24px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;';
-    el.innerHTML='<div style="padding:9px 14px;border-bottom:1px solid #E2E8F0;font-family:Inter,sans-serif;font-weight:700;font-size:10px;letter-spacing:.6px;color:#334155;">ACTIVITY TIMELINE · SAVED IN THE DATABASE</div><div id="dp-dbhist-body" style="padding:10px 14px;font-size:11px;color:#94A3B8;">Loading…</div>';
+    el.innerHTML='<div style="padding:9px 14px;border-bottom:1px solid #E2E8F0;font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:.6px;color:#334155;">ACTIVITY TIMELINE · SAVED IN THE DATABASE</div><div id="dp-dbhist-body" style="padding:10px 14px;font-size:11px;color:#94A3B8;">Loading…</div>';
     body.appendChild(el);
     const rows=await cloudFetch('ats_stage_events?select=candidate_id,from_stage,to_stage,changed_at,actor_email,source,ok,note&candidate_id=eq.'+encodeURIComponent(id)+'&order=changed_at.desc&limit=50');
     const b=document.getElementById('dp-dbhist-body');if(!b||state.selectedCandId!==id)return r;
@@ -11587,7 +11526,7 @@ function jaPublishCard(v){
 }
 function jaPublicRow(v){
   const ad=jaAd(v);
-  return{ats_id:v.id,title:ad.title||v.title,department:v.department||'general',location:ad.location||'New York, NY',headcount:+v.headcount||1,status:'Open',approved:true,is_public:true,salary_offer:jaPay(ad),
+  return{ats_id:v.id,title:ad.title||v.title,department:v.department||'general',location:ad.location||'Ciudad de México',headcount:+v.headcount||1,status:'Open',approved:true,is_public:true,salary_offer:jaPay(ad),
     ad:{title:ad.title||v.title,location:ad.location,schedule:ad.schedule,payMin:+ad.payMin||null,payMax:+ad.payMax||null,payUnit:ad.payUnit,summary:ad.summary,duties:jaLines(ad.duties),quals:jaLines(ad.quals),benefits:jaLines(ad.benefits),commission:v.department==='sdr'||v.department==='closers',postedAt:(ad.published&&ad.published.firstAt)||new Date().toISOString()},
     updated_at:new Date().toISOString()};
 }
@@ -11638,14 +11577,14 @@ async function careersLoad(){
 }
 function careersJsonLd(j){
   const a=j.ad||{},old=document.getElementById('ja-jsonld');if(old)old.remove();
-  const desc='<p>'+jaE(a.summary||'')+'</p><h3>What you will do</h3><ul>'+(a.duties||[]).map(x=>'<li>'+jaE(x)+'</li>').join('')+'</ul><h3>What you need</h3><ul>'+(a.quals||[]).map(x=>'<li>'+jaE(x)+'</li>').join('')+'</ul>';
-  const loc=String(a.location||j.location||'New York, NY').split(',');
+  const desc='<p>'+jaE(a.summary||'')+'</p><h3>Qué harás</h3><ul>'+(a.duties||[]).map(x=>'<li>'+jaE(x)+'</li>').join('')+'</ul><h3>Qué buscamos</h3><ul>'+(a.quals||[]).map(x=>'<li>'+jaE(x)+'</li>').join('')+'</ul>';
+  const loc=String(a.location||j.location||'Ciudad de México').split(',');
   const d={'@context':'https://schema.org/','@type':'JobPosting',title:a.title||j.title,description:desc,datePosted:String(a.postedAt||new Date().toISOString()).slice(0,10),
     validThrough:new Date(Date.now()+60*864e5).toISOString().slice(0,10),employmentType:/part/i.test(a.schedule||'')?'PART_TIME':'FULL_TIME',
     hiringOrganization:{'@type':'Organization',name:'BYD México'},
-    jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressLocality:loc[0].trim(),addressRegion:(loc[1]||'NY').trim(),addressCountry:'US'}},
+    jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressLocality:loc[0].trim(),addressRegion:(loc[1]||loc[0]).trim(),addressCountry:'MX'}},
     directApply:true};
-  if(a.payMin&&a.payMax)d.baseSalary={'@type':'MonetaryAmount',currency:'USD',value:{'@type':'QuantitativeValue',minValue:+a.payMin,maxValue:+a.payMax,unitText:a.payUnit==='hour'?'HOUR':'YEAR'}};
+  if(a.payMin&&a.payMax)d.baseSalary={'@type':'MonetaryAmount',currency:'MXN',value:{'@type':'QuantitativeValue',minValue:+a.payMin,maxValue:+a.payMax,unitText:a.payUnit==='hour'?'HOUR':'MONTH'}};
   const s=document.createElement('script');s.type='application/ld+json';s.id='ja-jsonld';s.textContent=JSON.stringify(d);document.head.appendChild(s);
 }
 async function renderCareersPage(){
@@ -11654,44 +11593,44 @@ async function renderCareersPage(){
   let root=document.getElementById('careers-page');
   if(!root){root=document.createElement('div');root.id='careers-page';document.body.appendChild(root);}
   document.body.style.overflow='auto';
-  const shell=inner=>`<div class="cp-top"><a href="?careers" class="cp-brand">BYD<span>CAREERS</span></a></div>${inner}<div class="cp-foot">BYD México is an equal opportunity employer. Pay ranges are shown on every job.</div>`;
-  root.innerHTML=shell('<div class="cp-wrap"><div class="cp-card" style="text-align:center;color:#6B7A8D;">Loading open positions…</div></div>');
+  const shell=inner=>`<div class="cp-top"><a href="?careers" class="cp-brand"><svg class="byd-svg" viewBox="0 0 104 21" role="img" aria-label="BYD"><path d="M23.46.377c-1.62-.03-8.65-.05-12.75-.05H0v3.85c8.62 0 18.85-.02 23.33.05.8.01 1.59.09 2.22.65.59.52.79 1.34.53 2.05-.42 1.15-1.59 1.43-2.75 1.45-1.78.03-6.65.04-10.29.04-8.93.01-5.06 0-13.04 0v3.84c8.62 0 18.87-.02 23.33.05 1.39.02 2.86.5 2.86 2.06s-1.47 2.06-2.86 2.08c-4.45.07-14.71.05-23.33.05v3.85c8.65 0 19.97.03 23.46-.05 1.84-.04 4.57-.51 6.15-2.91 1.49-2.25 1.13-5.18-.83-7.05 1.96-1.88 2.32-4.81.83-7.05-1.59-2.4-4.31-2.86-6.15-2.91zM92.18.435c-2.28-.05-5.73-.08-8.77-.09-7.42-.03-2.96-.02-10.03-.02v3.86c7.53 0 12.8-.06 18.61.1 1.71.05 3.54.23 5.19 1.37 1.56 1.08 2.49 2.81 2.49 4.67 0 1.86-.9 3.59-2.46 4.68-1.65 1.14-3.48 1.32-5.19 1.37-5.81.16-11.09.1-18.61.1l-.03 3.86c7.57 0 13.01.03 18.8-.11 2.32-.05 5.17-.32 7.81-2.21 2.5-1.79 4.01-4.6 4.01-7.7 0-3.1-1.51-5.91-4.01-7.7v.03C97.36.755 94.5.485 92.18.435zM39.61 6.267c-.01-1.86 0-4.06 0-5.94h-4.45c0 1.9-.04 5.76.04 7.63.15 3.62 1.33 4.75 5.03 4.88 2.57.09 4.6.06 8.15.05v-3.88c-2.84 0-4 0-6.1-.03-2.02-.04-2.66-.7-2.67-2.71zM56.07 9.007zm.01 3.88zm-.02 0zm-.01-3.88zm.02 0c2.08 0 4.62-.01 5.58-.03 2.02-.04 2.66-.68 2.67-2.64h.03V.327h4.44v5.84c-.01.68-.02 1.3-.04 1.79-.15 3.65-1.34 4.76-5.27 4.88-1.28.05-4.68.05-7.4.05h-.53v7.46h-5.23V9.007h5.75z"/></svg><span>Vacantes</span></a></div>${inner}<div class="cp-foot">BYD México · Todos los perfiles son bienvenidos, sin discriminación de ningún tipo.</div>`;
+  root.innerHTML=shell('<div class="cp-wrap"><div class="cp-card" style="text-align:center;color:#6B7A8D;">Cargando vacantes…</div></div>');
   let jobs=[];
-  try{jobs=CLOUD_ON?await careersLoad():[];}catch(e){console.error(e);root.innerHTML=shell('<div class="cp-wrap"><div class="cp-card">We could not load our open positions right now. Please try again in a minute.</div></div>');return;}
-  const pay=a=>{if(!(a.payMin&&a.payMax))return'';const f=n=>a.payUnit==='hour'?'$'+(+n).toFixed(2):'$'+(+n).toLocaleString('en-US');return f(a.payMin)+' – '+f(a.payMax)+(a.payUnit==='hour'?' /hour':' /year');};
+  try{jobs=CLOUD_ON?await careersLoad():[];}catch(e){console.error(e);root.innerHTML=shell('<div class="cp-wrap"><div class="cp-card">No pudimos cargar las vacantes. Inténtalo de nuevo en un minuto.</div></div>');return;}
+  const pay=a=>{if(!(a.payMin&&a.payMax))return'';const f=n=>a.payUnit==='hour'?'$'+(+n).toFixed(2):'$'+(+n).toLocaleString('en-US');return f(a.payMin)+' – '+f(a.payMax)+(a.payUnit==='hour'?' por hora':' al mes');};
   const applyUrl=j=>'?apply&job='+encodeURIComponent(j.ats_id)+'&src='+encodeURIComponent(src)+'&t='+encodeURIComponent((j.ad.title||j.title).slice(0,80));
   const j=id&&jobs.find(x=>x.ats_id===id);
-  if(id&&!j){document.title='Position closed · BYD México';root.innerHTML=shell(`<div class="cp-wrap"><div class="cp-card"><h2>This position is no longer open</h2><p>Thank you for your interest. See our other open positions.</p><a class="cp-btn" href="?careers">See open positions</a></div></div>`);return;}
+  if(id&&!j){document.title='Vacante cerrada · BYD México';root.innerHTML=shell(`<div class="cp-wrap"><div class="cp-card"><h2>Esta vacante ya no está abierta</h2><p>Gracias por tu interés. Mira las otras vacantes abiertas.</p><a class="cp-btn" href="?careers">Ver vacantes</a></div></div>`);return;}
   if(j){
     const a=j.ad;document.title=(a.title||j.title)+' · BYD México';careersJsonLd(j);
     const L=xs=>'<ul>'+(xs||[]).map(x=>'<li>'+jaE(x)+'</li>').join('')+'</ul>';
-    root.innerHTML=shell(`<div class="cp-hero"><a href="?careers" class="cp-back">← All positions</a><h1>${jaE(a.title||j.title)}</h1><div class="cp-meta"><span>📍 ${jaE(a.location||j.location)}</span><span>🕘 ${jaE(a.schedule||'Full time')}</span>${pay(a)?`<span class="cp-pay">💵 ${jaE(pay(a))}${a.commission?' + commission':''}</span>`:''}</div><a class="cp-btn big" href="${applyUrl(j)}">Apply now · about 3 minutes</a></div>
+    root.innerHTML=shell(`<div class="cp-hero"><a href="?careers" class="cp-back">← Todas las vacantes</a><h1>${jaE(a.title||j.title)}</h1><div class="cp-meta"><span>📍 ${jaE(a.location||j.location)}</span><span>🕘 ${jaE(a.schedule||'Tiempo completo')}</span>${pay(a)?`<span class="cp-pay">💵 ${jaE(pay(a))}${a.commission?' + comisiones':''}</span>`:''}</div><a class="cp-btn big" href="${applyUrl(j)}">Postularme</a></div>
       <div class="cp-wrap"><div class="cp-card cp-body">
-        <h3>About BYD México</h3><p>BYD México helps small and medium-sized businesses across the United States access the working capital they need to grow.</p>
-        <h3>The role</h3><p>${jaE(a.summary||'')}</p><h3>What you will do</h3>${L(a.duties)}<h3>What you need</h3>${L(a.quals)}
-        <h3>Pay and benefits</h3>${pay(a)?`<p>${jaE(pay(a))}${a.commission?', plus commission under a written plan. Earnings depend on performance and are not guaranteed.':''}</p>`:''}${L(a.benefits)}
-        <p class="cp-eeo">${jaE(JA_EEO)}</p><a class="cp-btn big" href="${applyUrl(j)}">Apply now</a></div></div>`);
+        <h3>Sobre BYD México</h3><p>BYD desarrolla vehículos eléctricos e híbridos, baterías y soluciones de energía.</p>
+        <h3>El puesto</h3><p>${jaE(a.summary||'')}</p><h3>Qué harás</h3>${L(a.duties)}<h3>Qué buscamos</h3>${L(a.quals)}
+        <h3>Sueldo y prestaciones</h3>${pay(a)?`<p>${jaE(pay(a))}${a.commission?', más comisiones':''}</p>`:''}${L(a.benefits)}
+        <p class="cp-eeo">${jaE(JA_EEO)}</p><a class="cp-btn big" href="${applyUrl(j)}">Postularme</a></div></div>`);
     return;
   }
-  document.title='Careers · BYD México';
-  root.innerHTML=shell(`<div class="cp-hero"><h1>Build your career in business funding</h1><p>We help small businesses across the U.S. get the capital they need to grow. Paid training, real leads, and a clear path to grow.</p></div>
-    <div class="cp-wrap"><div class="cp-count">${jobs.length} open position${jobs.length===1?'':'s'}</div>
-    ${jobs.map(x=>`<a class="cp-card cp-job" href="?careers&job=${encodeURIComponent(x.ats_id)}${src!=='careers'?'&src='+encodeURIComponent(src):''}"><div><h2>${jaE(x.ad.title||x.title)}</h2><div class="cp-meta dark"><span>📍 ${jaE(x.ad.location||x.location)}</span><span>🕘 ${jaE(x.ad.schedule||'Full time')}</span>${pay(x.ad)?`<span class="cp-pay">💵 ${jaE(pay(x.ad))}</span>`:''}</div></div><span class="cp-btn">View job</span></a>`).join('')||'<div class="cp-card">No open positions right now. Check back soon.</div>'}</div>`);
+  document.title='Vacantes · BYD México';
+  root.innerHTML=shell(`<div class="cp-hero"><h1>Construye tu carrera en BYD México</h1><p>Súmate al equipo que impulsa la movilidad eléctrica en México.</p></div>
+    <div class="cp-wrap"><div class="cp-count">${jobs.length} vacante${jobs.length===1?'':'s'} abierta${jobs.length===1?'':'s'}</div>
+    ${jobs.map(x=>`<a class="cp-card cp-job" href="?careers&job=${encodeURIComponent(x.ats_id)}${src!=='careers'?'&src='+encodeURIComponent(src):''}"><div><h2>${jaE(x.ad.title||x.title)}</h2><div class="cp-meta dark"><span>📍 ${jaE(x.ad.location||x.location)}</span><span>🕘 ${jaE(x.ad.schedule||'Tiempo completo')}</span>${pay(x.ad)?`<span class="cp-pay">💵 ${jaE(pay(x.ad))}</span>`:''}</div></div><span class="cp-btn">Ver vacante</span></a>`).join('')||'<div class="cp-card"><p style="margin:0 0 14px;">Por ahora no hay vacantes publicadas. Déjanos tu CV y te contactaremos si surge una para ti.</p><a class="cp-btn" href="?apply">Dejar mi CV</a></div>'}</div>`);
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
-#careers-page{position:fixed;inset:0;z-index:700;overflow-y:auto;background:#F4F7F5;font-family:Inter,Arial,sans-serif;color:#0D1B2A}
-.cp-top{background:#111111;padding:14px max(16px,calc((100vw - 900px)/2))}
-.cp-brand{color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:800;letter-spacing:2px;font-size:16px}.cp-brand span{font-weight:600;font-size:10px;letter-spacing:3px;color:#D5E7D0;margin-left:10px}
-.cp-hero{background:linear-gradient(135deg,#111111,#1A1A1A);color:#fff;padding:44px max(16px,calc((100vw - 900px)/2)) 40px}
-.cp-hero h1{font-family:Inter,sans-serif;font-size:30px;margin:8px 0 10px;line-height:1.2}.cp-hero p{color:rgba(255,255,255,.85);max-width:620px;font-size:15px;line-height:1.55}
-.cp-back{color:rgba(255,255,255,.75);font-size:13px;text-decoration:none}
-.cp-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;margin:8px 0 18px;color:rgba(255,255,255,.9)}.cp-meta.dark{color:#374151;margin:6px 0 0}
-.cp-pay{font-weight:700;color:#B7F5C4}.cp-meta.dark .cp-pay{color:#1A6B3A}
+#careers-page{position:fixed;inset:0;z-index:700;overflow-y:auto;background:#F4F7F5;font-family:Montserrat,Arial,sans-serif;color:#0D1B2A}
+.cp-top{background:#252728;padding:20px max(16px,calc((100vw - 900px)/2))}
+.cp-brand{color:#fff;text-decoration:none;font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;font-size:16px}.cp-brand span{font-weight:600;font-size:10px;letter-spacing:3px;color:#D5E7D0;margin-left:10px}
+.cp-hero{background:linear-gradient(115deg,#767E87 0%,#B9C0C8 42%,#A3ABB3 62%,#868E96 100%);color:#17181A;padding:56px max(16px,calc((100vw - 900px)/2)) 40px}
+.cp-hero h1{font-family:Montserrat,sans-serif;font-size:30px;margin:8px 0 10px;line-height:1.2}.cp-hero p{color:#17181A;max-width:620px;font-size:15px;line-height:1.55}
+.cp-back{color:#17181A;font-size:13px;text-decoration:none}
+.cp-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;margin:8px 0 18px;color:#17181A}.cp-meta.dark{color:#374151;margin:6px 0 0}
+.cp-pay{font-weight:700}.cp-meta.dark .cp-pay{color:#1A6B3A}
 .cp-wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;box-sizing:border-box}
 .cp-card{display:block;background:#fff;border:1px solid #DDE3EA;border-radius:10px;padding:20px 22px;margin-bottom:12px;color:inherit;text-decoration:none;box-shadow:0 1px 3px rgba(28,31,27,.06)}
-.cp-job{display:flex;justify-content:space-between;align-items:center;gap:14px}.cp-job:hover{border-color:#1A1A1A;box-shadow:0 4px 14px rgba(28,31,27,.12)}.cp-job h2{font-size:17px;margin:0;font-family:Inter,sans-serif}
-.cp-btn{display:inline-block;background:#1A1A1A;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:6px;white-space:nowrap}.cp-btn.big{font-size:15px;padding:13px 24px}.cp-hero .cp-btn{background:#fff;color:#111111}
-.cp-body{line-height:1.6;font-size:14.5px;color:#374151}.cp-body h3{color:#111111;font-family:Inter,sans-serif;font-size:15px;margin:20px 0 6px}.cp-body h3:first-child{margin-top:0}
+.cp-job{display:flex;justify-content:space-between;align-items:center;gap:14px}.cp-job:hover{border-color:#1A1A1A;box-shadow:0 4px 14px rgba(28,31,27,.12)}.cp-job h2{font-size:17px;margin:0;font-family:Montserrat,sans-serif}
+.cp-btn{display:inline-block;background:#1A1A1A;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:6px;white-space:nowrap}.cp-btn.big{font-size:15px;padding:13px 24px}.cp-hero .cp-btn{background:#252728;color:#fff}
+.cp-body{line-height:1.6;font-size:14.5px;color:#374151}.cp-body h3{color:#111111;font-family:Montserrat,sans-serif;font-size:15px;margin:20px 0 6px}.cp-body h3:first-child{margin-top:0}
 .cp-body ul{padding-left:22px;margin:0 0 6px}.cp-body li{margin:3px 0}
 .cp-eeo{font-size:12px;color:#6B7A8D;margin:22px 0 16px}.cp-count{font-size:12px;color:#6B7A8D;margin-bottom:10px}
 .cp-foot{text-align:center;font-size:11.5px;color:#6B7A8D;padding:0 16px 30px}
@@ -12026,43 +11965,12 @@ authApplySession = function(){
 
 
 
-<div id="apply-overlay" style="display:none;position:fixed;inset:0;z-index:600;overflow-y:auto;background:linear-gradient(160deg,#1C211E 0%,#24332A 55%,#111111 100%);">
-  <div style="display:flex;flex-direction:column;align-items:center;padding:32px 16px 80px;min-height:100%;width:100%;box-sizing:border-box;">
-    <div style="text-align:center;margin-bottom:32px;">
-      <div class="apply-brand-logo">BYD</div>
-      <div class="apply-brand-sub">Business Funding · Talent Acquisition</div>
-      <div class="apply-brand-tagline">We’re growing. Join our team.</div>
-    </div>
-    <div class="apply-card" id="apply-app-card" style="width:100%;max-width:600px;">
-    <div class="apply-card-head">
-      <div class="apply-card-head-top">
-        <span class="head-badge">STEP 1 OF 11</span>
-      </div>
-      <div class="apply-card-title">Join BYD México</div>
-      <div class="apply-card-subtitle">Short application — complete in ~2 minutes</div>
-      <div class="progress-wrap"><div class="progress-steps"><div class="prog-step"><div class="prog-dot active">1</div><div class="prog-lbl active">About You</div></div><div class="prog-line"></div><div class="prog-step"><div class="prog-dot ">2</div><div class="prog-lbl ">Experience</div></div><div class="prog-line"></div><div class="prog-step"><div class="prog-dot ">3</div><div class="prog-lbl ">Skills</div></div><div class="prog-line"></div><div class="prog-step"><div class="prog-dot ">4</div><div class="prog-lbl ">Contact</div></div><div class="prog-line"></div><div class="prog-step"><div class="prog-dot ">5</div><div class="prog-lbl ">Resume</div></div></div></div>
-    </div>
-    <div class="bot-area">
-      <div class="bot-msg">
-        <div class="bot-avatar">💼</div>
-        <div class="bot-bubble">Hi there! 👋 Thank you for your interest in <strong>BYD México</strong>.<br><br>We'd love to learn a bit about you. This will only take about 2 minutes. Let's start with your <span class="highlight">full name</span>.</div>
-      </div>
-    </div>
-    <div class="input-area">
-      
-      <label class="q-label">What's your name?<span class="req"> *</span></label>
-      <input class="q-input" id="q-inp" type="text" placeholder="Ej. María González" value="" autocomplete="name">
-      <div class="q-error" id="q-err"></div>
-      <button class="cta-btn" id="next-btn" onclick="nextStep()">
-        Continue →
-      </button>
-      
-    </div></div>
-    <div style="margin-top:28px;text-align:center;font-size:10px;color:rgba(255,255,255,0.4);line-height:1.7;">
-      BYD México · Confidential recruitment process<br>
-      All times in <strong style="color:rgba(255,255,255,0.65);">Mexico City time</strong>
-      &nbsp;&nbsp;<span style="cursor:pointer;color:rgba(255,255,255,0.5);text-decoration:underline;" onclick="closePortal()">✕ Close</span>
-    </div>
+<div id="apply-overlay" style="display:none;position:fixed;inset:0;z-index:600;overflow-y:auto;">
+  <div class="ap-top"><svg class="byd-svg" viewBox="0 0 104 21" role="img" aria-label="BYD"><path d="M23.46.377c-1.62-.03-8.65-.05-12.75-.05H0v3.85c8.62 0 18.85-.02 23.33.05.8.01 1.59.09 2.22.65.59.52.79 1.34.53 2.05-.42 1.15-1.59 1.43-2.75 1.45-1.78.03-6.65.04-10.29.04-8.93.01-5.06 0-13.04 0v3.84c8.62 0 18.87-.02 23.33.05 1.39.02 2.86.5 2.86 2.06s-1.47 2.06-2.86 2.08c-4.45.07-14.71.05-23.33.05v3.85c8.65 0 19.97.03 23.46-.05 1.84-.04 4.57-.51 6.15-2.91 1.49-2.25 1.13-5.18-.83-7.05 1.96-1.88 2.32-4.81.83-7.05-1.59-2.4-4.31-2.86-6.15-2.91zM92.18.435c-2.28-.05-5.73-.08-8.77-.09-7.42-.03-2.96-.02-10.03-.02v3.86c7.53 0 12.8-.06 18.61.1 1.71.05 3.54.23 5.19 1.37 1.56 1.08 2.49 2.81 2.49 4.67 0 1.86-.9 3.59-2.46 4.68-1.65 1.14-3.48 1.32-5.19 1.37-5.81.16-11.09.1-18.61.1l-.03 3.86c7.57 0 13.01.03 18.8-.11 2.32-.05 5.17-.32 7.81-2.21 2.5-1.79 4.01-4.6 4.01-7.7 0-3.1-1.51-5.91-4.01-7.7v.03C97.36.755 94.5.485 92.18.435zM39.61 6.267c-.01-1.86 0-4.06 0-5.94h-4.45c0 1.9-.04 5.76.04 7.63.15 3.62 1.33 4.75 5.03 4.88 2.57.09 4.6.06 8.15.05v-3.88c-2.84 0-4 0-6.1-.03-2.02-.04-2.66-.7-2.67-2.71zM56.07 9.007zm.01 3.88zm-.02 0zm-.01-3.88zm.02 0c2.08 0 4.62-.01 5.58-.03 2.02-.04 2.66-.68 2.67-2.64h.03V.327h4.44v5.84c-.01.68-.02 1.3-.04 1.79-.15 3.65-1.34 4.76-5.27 4.88-1.28.05-4.68.05-7.4.05h-.53v7.46h-5.23V9.007h5.75z"/></svg><span>Talento</span></div>
+  <div class="ap-in">
+    <div class="ap-hero"><h1>Trabaja en BYD México</h1><p>Cuéntanos de ti y sube tu CV. Te contactaremos si tu perfil coincide con una vacante.</p></div>
+    <div class="apply-card" id="apply-app-card"></div>
+    <div class="ap-foot">BYD México · Proceso de selección confidencial</div>
   </div>
 </div>
 <script>
@@ -12255,7 +12163,7 @@ renderCandDetail=async function(){const r=await _rcd55b.apply(this,arguments);
   return r;};
 
 // D) Metrics: one funnel, where people stall, sources, show rate, speed
-const M55_FUNNEL=[['new','Applied / sourced'],['contacted','Contacted'],['responded','Responded'],['jobfair_booked','Job fair booked'],['jobfair_attended','Job fair attended'],['interview','Interviewed'],['submitted_hm','Sent to Avi'],['final_interview','Final interview'],['offer','Offer'],['hired','Hired']];
+const M55_FUNNEL=[['new','Applied / sourced'],['contacted','Contacted'],['responded','Responded'],['jobfair_booked','Job fair booked'],['jobfair_attended','Job fair attended'],['interview','Interviewed'],['submitted_hm','Enviado al gerente'],['final_interview','Final interview'],['offer','Offer'],['hired','Hired']];
 const M55_EQ={responded:['responded','interview_scheduled','no_show','screening','qualified'],interview:['interview_completed','interview'],submitted_hm:['submitted_hm'],final_interview:['final_interview'],offer:['offer','offer_accepted'],hired:['hired','preboarding','onb_day1','training','roleplay','coaching','onb_completed']};
 function m55Reached(c){const ids=new Set([(c.stage||'new'),...(c.stageHistory||[]).map(h=>h&&h.to).filter(Boolean)]);
   if((c.calls||[]).some(x=>/Interview/i.test(x.type||'')))ids.add('interview');
@@ -12303,7 +12211,7 @@ function metricsCard(){const E=applyEscHtml;const R=m55Range();const inR=d=>d&&d
       ${kpi(m55Pct(reached[FI('interview')],reached[0]),'reached an interview',reached[FI('interview')]+(reached[FI('interview')]===1?' person':' people'))}
       ${kpi(evs.length?m55Pct(showed,evs.length):'—','show rate',evs.length?showed+' showed · '+(evs.length-showed)+' no-show':'mark showed / no-show in Today\'s')}
       ${kpi(m55Median(sp)!=null?m55Median(sp)+'d':'—','to first contact','median, added → first call or move')}
-      ${kpi(avi.length?aviPicked+'/'+avi.length:'—','Avi picked','of top picks sent')}
+      ${kpi(avi.length?aviPicked+'/'+avi.length:'—','Elegidos por el gerente','de los enviados')}
       ${kpi(reached[FI('hired')],'hired','from this group')}
       ${kpi(lateN,'past time limit','open now · see Dashboard Do now')}
     </div>
@@ -12408,6 +12316,111 @@ const _ran57=renderAnalytics;renderAnalytics=function(){return hl57Card()+_ran57
    Solo cambia textos que coinciden EXACTO con esta lista (nombres, notas y datos nunca se tocan). */
 (function(){
 const T={
+"show your google calendar here so everyone sees who is interviewing and when. type the calendar email(s), separated by commas.":"Muestra aquí tu Google Calendar para que el equipo vea las entrevistas. Escribe los correos de los calendarios, separados por comas.",
+"➕ link an interview from your calendar":"+ Ligar una entrevista de tu calendario",
+"link an interview from your calendar":"Ligar una entrevista de tu calendario",
+"no upcoming calls scheduled. use 📅 schedule interview, or calls booked from the candidate portal appear here automatically.":"No hay entrevistas próximas. Usa \"Agendar entrevista\" para agregar una.",
+"total employees":"Personas en total",
+"in onboarding":"En onboarding",
+"completed tps":"Seguimientos completados",
+"pending tps":"Seguimientos pendientes",
+"click touchpoint buttons to cycle status: pending → completed → overdue":"Haz clic en un seguimiento para cambiarlo: pendiente, completado, atrasado",
+"no onboarding records. add hires via pipeline or the + button.":"Todavía no hay nadie en onboarding. Pasa a alguien a Contratado en el pipeline o usa el botón +.",
+"called, texted or moved to contacted today (ny time)":"con llamada, mensaje o cambio a Contactado hoy",
+"contacted → job fair booked":"De contactado a entrevista agendada",
+"applied → interview":"De agregado a entrevista",
+"reached an interview":"llegaron a entrevista",
+"show rate":"asistencia",
+"mark showed / no-show in today's":"según asistencia marcada",
+"to first contact":"al primer contacto",
+"median, added → first call or move":"mediana desde que se agregó",
+"from this group":"de este grupo",
+"past time limit":"fuera de tiempo",
+"open now · see dashboard do now":"abiertos ahora",
+"step":"Paso",
+"from step before":"Desde el paso previo",
+"from start":"Desde el inicio",
+"applied / sourced":"Agregados",
+"job fair booked":"Entrevista agendada",
+"job fair attended":"Entrevista realizada",
+"interviewed":"Entrevistados",
+"where candidates stall (open now)":"Dónde se detienen los candidatos",
+"median days":"Días (mediana)",
+"limit":"Límite",
+"no moves yet.":"Sin cambios todavía.",
+"a person counts in a step if they ever reached it, even if they left later. numbers come from each candidate's saved stage history and notes. targets come after 2 weeks of data.":"Una persona cuenta en cada paso al que llegó, aunque después haya salido. Los números vienen del historial de etapas.",
+"in system":"En el sistema",
+"new → offer":"De nuevo a oferta",
+"hired / total":"Contratados del total",
+"longest open vacancy":"Vacante abierta más antigua",
+"pending action":"Pendientes",
+"candidates in new or offer":"candidatos en Nuevo u Oferta",
+"hired rate by channel":"Contratación por fuente",
+"total":"Total",
+"interview":"Entrevista",
+"offers pending":"Ofertas pendientes",
+"intv → hire rate":"De entrevista a contratación",
+"emails sent":"Correos enviados",
+"total dispatched":"Total enviado",
+"awaiting rejection email":"Falta enviar descarte",
+"ready to use":"Listas para usar",
+"select candidates":"Elegir candidatos",
+"☑ select all shown":"Elegir todos",
+"email status":"Estatus del correo",
+"first selected candidate":"Primer candidato elegido",
+"all vacancies":"Todas las vacantes",
+"all sources":"Todas las fuentes",
+"thankyou":"Agradecimiento",
+"rejection":"Descarte",
+"followup":"Seguimiento",
+"edit candidates":"Editar candidatos",
+"delete candidates":"Borrar candidatos",
+"bulk email":"Correo masivo",
+"view audit trail":"Ver historial",
+"📄 resume check":"Revisión de CV",
+"all good · moving a resume copies it, nothing is deleted":"Todo bien. Mover un CV lo copia, no borra nada",
+"✓ every resume file name matches its candidate (or has no name in it).":"✓ Cada CV coincide con su candidato.",
+"every note is also kept in its own database table, and a save can never remove one.":"Cada nota se guarda también por separado y no se puede perder al guardar.",
+"check again":"Revisar otra vez",
+"✓ every note saved in the database is on its candidate. nothing is missing.":"✓ Todas las notas están con su candidato. No falta nada.",
+"last refresh":"Última actualización",
+"last successful sync":"Última sincronización",
+"pending saves":"Por guardar",
+"since this page opened":"Desde que abriste la página",
+"what the save box means":"Qué significa el aviso de guardado",
+"sent, waiting for supabase (usually 1 second).":"Enviado, esperando confirmación (casi siempre 1 segundo).",
+"edit profile open with changes: press save changes.":"Hay cambios en la ficha: pulsa Guardar cambios.",
+"supabase did not accept it. kept here; press retry.":"No se guardó en la nube. Sigue aquí; pulsa Reintentar.",
+"someone moved this candidate first. your move was not applied.":"Alguien movió antes a este candidato. Tu cambio no se aplicó.",
+"conflicts (this session)":"Conflictos en esta sesión",
+"no conflicts.":"Sin conflictos.",
+"recent stage changes · from the database":"Cambios de etapa recientes",
+"no stage changes recorded yet.":"Todavía no hay cambios de etapa.",
+"recent errors (this computer)":"Errores recientes en esta computadora",
+"no errors.":"Sin errores.",
+"— add it with edit":"— agrégalo con Editar",
+"wait for a reply, then follow up":"Espera respuesta y da seguimiento",
+"✉ unable to connect - sms":"Mensaje: no pudimos contactarte",
+"(for the offer letter)":"(para la carta oferta)",
+"no stage changes recorded in the database yet (history starts when sql 15 is run).":"Todavía no hay cambios de etapa.",
+"edit mode — make your changes, then click save changes or cancel":"Editando. Haz tus cambios y pulsa Guardar cambios o Cancelar",
+"click a stage to select — will save when you click save changes.":"Elige una etapa. Se guarda al pulsar Guardar cambios.",
+"save changes":"Guardar cambios",
+"upload new cv":"Subir otro CV",
+"post or manage job ↗":"Publicar o administrar ↗",
+"search resumes ↗":"Buscar CV ↗",
+"⬇ import applicants":"⬇ Importar candidatos",
+"requisition details":"Detalles de la requisición",
+"created":"Creada",
+"none":"Ninguno",
+"click to attach requisition document":"Haz clic para adjuntar la requisición",
+"png, jpg, or pdf · max 20 mb":"PNG, JPG o PDF, hasta 20 MB",
+"no candidates linked yet":"Todavía no hay candidatos ligados",
+"edit position":"Editar vacante",
+"delete":"Borrar",
+"🖥 computer view":"Vista de computadora",
+"computer view":"Vista de computadora",
+"iphone view":"Vista iPhone",
 'all stages':'Todas las etapas','all statuses':'Todos los estatus','any time in pipeline':'Cualquier antigüedad','newest added first':'Más recientes primero','oldest added first':'Más antiguos primero',
 'ai score':'Afinidad','potential':'Potencial','not sent':'Sin enviar','all time':'Total','selected':'Elegido','cands':'Candidatos','pend':'Pendiente','upload cv':'Subir CV','no resume uploaded':'Todavía no hay CV',
 'upload a candidate resume to enable preview and download.':'Sube el CV para verlo aquí y llenar los datos que falten.','invalid login credentials':'Correo o contraseña incorrectos.','signing in…':'Entrando…',
@@ -12438,7 +12451,7 @@ const T={
 'source effectiveness':'Efectividad por fuente','source mix':'Fuentes','sourced':'Nuevo','stage':'Etapa','state':'Estado','status':'Estatus','street':'Calle y número','street address':'Calle y número',
 'submitted to hiring manager':'Enviado al gerente','sync now':'Sincronizar','synced · all users see latest data':'Sincronizado · todas ven lo último','talent acquisition':'Atracción de talento',
 'talent pool':'Talent pool','this week':'Esta semana','time in stage':'Tiempo en etapa','total candidates':'Total de candidatos','total hired':'Total contratados','training in progress':'Capacitación en curso',
-'unresponsive':'Sin respuesta','upload resume':'Subir CV','vacancy':'Vacante','vacancy (optional)':'Vacante (opcional)','vacancy performance':'Desempeño de vacantes','week':'Semana',
+'unresponsive':'Sin respuesta','upload resume':'Subir CV','vacancy':'Vacante','vacancy (opcional)':'Vacante (opcional)','vacancy performance':'Desempeño de vacantes','week':'Semana',
 'withdrawn':'Se retiró','years of experience':'Años de experiencia','zip':'C.P.','onboarding completed':'Onboarding completado','onboarding · day 1':'Onboarding · día 1',
 'pdf, doc or docx, up to 20 mb. it fills in the fields below for you.':'PDF, DOC o DOCX, hasta 20 MB. Llena los campos por ti y sugiere el área.',
 '(for the offer letter, optional)':'(opcional)','saving…':'Guardando…','✓ saved':'✓ Guardado','not saved':'No guardado','unsaved':'Sin guardar','logged in as':'Sesión de',
@@ -12464,7 +12477,8 @@ const T={
 const PH={'search name, phone or email...':'Buscar nombre, teléfono o correo...','search job positions...':'Buscar vacantes...','📞 find phone or email':'📞 Buscar teléfono o correo',
 'e.g. maria gonzalez':'Ej. María González','email@domain.com':'correo@dominio.com','cRM, negotiation, sap':'','e.g. sales manager name':'Nombre','name of selected candidate':'Nombre del candidato seleccionado',
 'additional requirements, context, or observations...':'Requisitos, contexto u observaciones...','candidate@email.com or name':'correo o nombre del candidato'};
-function tr(s){const k=s.trim().toLowerCase();const v=T[k];if(v===undefined)return null;
+const RX=[[/^(\d+) of (\d+) contacted in the last (\d+) days$/i,'$1 de $2 contactados en los últimos $3 días'],[/^(\d+) of (\d+) added in the last (\d+) days$/i,'$1 de $2 agregados en los últimos $3 días'],[/^(\d+) of (\d+)$/i,'$1 de $2'],[/^(\d+) sourced · (\d+) contacted · (\d+) job fair · (\d+) interviews · (\d+) offers$/i,'$1 nuevos · $2 contactados · $3 agendados · $4 entrevistas · $5 ofertas'],[/^(\d+) booked · (\d+) attended$/i,'$1 agendadas · $2 realizadas'],[/^(\d+) people$/i,'$1 personas'],[/^(\d+) days$/i,'$1 días'],[/^(\d+)d open$/i,'$1 días abierta'],[/^(\d+) upcoming$/i,'$1 próximas'],[/^added last (\d+) days$/i,'agregados en los últimos $1 días'],[/^recruiting funnel · last (\d+) days$/i,'Embudo de reclutamiento · últimos $1 días'],[/^funnel for people added last (\d+) days$/i,'Embudo de personas agregadas en los últimos $1 días'],[/^stage moves last (\d+) days: (\d+)$/i,'Cambios de etapa en los últimos $1 días: $2'],[/^onboarding register — (\d+) employees$/i,'Registro de onboarding · $1 personas'],[/^linked candidates \((\d+)\)$/i,'Candidatos ligados ($1)'],[/^tp(\d) — week (\d+)$/i,'Seguimiento $1 · semana $2'],[/^(\d+) candidates ·$/i,'$1 candidatos ·'],[/^(\d+) selected$/i,'$1 elegidos'],[/^resume search uses "(.*)" in (.*)\.$/i,'La búsqueda usa "$1" en $2.'],[/^(.*), (\d+) · (\d+) total candidates · (\d+) open vacancies$/i,'$3 candidatos en total · $4 vacantes abiertas'],[/^(.*) · no actions in the ats yet$/i,'$1 · Sin acciones todavía'],[/^logged in since (.*)$/i,'En sesión desde $1'],[/^your permissions — (.*)$/i,'Tus permisos · $1'],[/^(.*) · open$/i,'$1 · Abierta']];
+function tr(s){const k=s.trim().replace(/\s+/g,' ').toLowerCase();let v=T[k];if(v===undefined){const u=s.trim().replace(/\s+/g,' ');for(const[a,b]of RX)if(a.test(u)){v=u.replace(a,b);break;}}if(v===undefined)return null;
   const out=v;return s.replace(s.trim(),out);}
 function walk(root){
   if(!root)return;
